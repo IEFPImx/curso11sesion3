@@ -1,0 +1,3034 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sesión 3 · Storytelling estadístico · IEFPI</title>
+<meta name="description" content="Guía interactiva del Instituto en Educación y Formación Profesional Integral (IEFPI). Sesión 3: Storytelling de datos — del resultado estadístico a la decisión.">
+<meta name="author" content="Instituto en Educación y Formación Profesional Integral (IEFPI)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #15224A;
+  --navy-deep: #0B1330;
+  --navy-soft: #2A3669;
+  --cream: #FBF7F0;
+  --cream-deep: #F2EBDC;
+  --gold: #C9A04E;
+  --gold-soft: #E6C988;
+  --ink: #14182B;
+  --ink-soft: #3D4663;
+  --line: #D8CFB8;
+  --line-soft: #EAE2CC;
+  --error: #A8324A;
+  --success: #2E6B4F;
+  --info: #3B5A88;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Manrope', system-ui, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.65;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(201, 160, 78, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(21, 34, 74, 0.03) 0%, transparent 50%);
+}
+
+.serif { font-family: 'Fraunces', Georgia, serif; font-optical-sizing: auto; }
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ======= NAVIGATION ======= */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(251, 247, 240, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--navy); }
+.nav-brand img { width: 44px; height: 44px; border-radius: 50%; display: block; }
+.nav-brand-text {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  color: var(--navy);
+  line-height: 1.1;
+}
+.nav-brand-sub {
+  font-family: 'Manrope', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+.nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+.nav-links a {
+  display: inline-block;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  letter-spacing: 0.02em;
+}
+.nav-links a:hover { color: var(--navy); background: var(--cream-deep); }
+.nav-links a.nav-cta {
+  padding: 8px 16px;
+  background: var(--navy);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+.nav-links a.nav-cta:hover { background: var(--navy-deep); color: #FFFFFF; transform: translateY(-1px); }
+.menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; color: var(--navy); }
+
+/* ======= HERO ======= */
+.hero {
+  padding: 90px 0 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.hero-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 32px;
+  height: 1px;
+  background: var(--gold);
+}
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--navy-deep);
+  margin-bottom: 24px;
+}
+.hero h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--navy);
+}
+.hero-lead {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin-bottom: 32px;
+  max-width: 520px;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.hero-meta-item { display: flex; flex-direction: column; }
+.hero-meta-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+.hero-meta-value {
+  font-family: 'Fraunces', serif;
+  font-size: 16px;
+  color: var(--navy);
+  font-weight: 500;
+}
+.hero-visual {
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-visual svg { width: 100%; height: 100%; }
+.hero-decoration {
+  position: absolute;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 22px;
+  color: var(--gold);
+  opacity: 0.55;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.hero-dec-1 { top: 4%; right: -2%; transform: rotate(-10deg); }
+.hero-dec-2 { bottom: 6%; left: -5%; transform: rotate(12deg); }
+.hero-dec-3 { top: 48%; right: -10%; }
+
+/* ======= SECTIONS ======= */
+.section { padding: 80px 0; position: relative; }
+.section-alt { background: var(--cream-deep); }
+.section-header { margin-bottom: 56px; max-width: 760px; }
+.section-tag {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  background: var(--navy);
+  color: var(--cream);
+  border-radius: 3px;
+  margin-bottom: 20px;
+}
+.section h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(30px, 3.5vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--navy-deep);
+  margin-bottom: 16px;
+}
+.section h2 em { font-style: italic; color: var(--gold); }
+.section-lead {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+h3.sub {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--navy);
+  margin: 40px 0 16px;
+  letter-spacing: -0.01em;
+}
+h4.sub {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--navy);
+  margin: 24px 0 10px;
+}
+p { margin-bottom: 16px; }
+p strong { font-weight: 600; color: var(--ink); }
+p em { font-style: italic; }
+
+/* ======= DEFINITION CARD (navy) ======= */
+.def-card {
+  background: linear-gradient(135deg, var(--navy-deep), var(--navy));
+  color: var(--cream);
+  padding: 36px 40px;
+  border-radius: 8px;
+  margin: 28px 0;
+  position: relative;
+  overflow: hidden;
+}
+.def-card::before {
+  content: '"';
+  position: absolute;
+  top: -20px;
+  right: 24px;
+  font-family: 'Fraunces', serif;
+  font-size: 180px;
+  color: rgba(201, 160, 78, 0.15);
+  line-height: 1;
+}
+.def-card-label {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+.def-card h4 {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+}
+.def-card p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(251, 247, 240, 0.92);
+  margin-bottom: 0;
+}
+.def-card strong,
+.def-card p strong,
+.def-card .formula strong,
+.def-card h4 strong { color: var(--gold-soft) !important; font-weight: 600; }
+.def-card .formula {
+  background: rgba(11, 19, 48, 0.5);
+  padding: 16px 20px;
+  border-radius: 4px;
+  border-left: 3px solid var(--gold);
+  margin-top: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: var(--gold-soft);
+}
+/* .def-card .formula strong color is unified above (gold-soft, !important) */
+
+/* ======= TEACHER VOICE ======= */
+.teacher {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+  background: var(--cream-deep);
+  border-left: 3px solid var(--gold);
+  padding: 24px 28px;
+  border-radius: 0 8px 8px 0;
+  margin: 28px 0;
+}
+.teacher-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-style: italic;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.teacher-content .teacher-label {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.teacher-content p:last-child { margin-bottom: 0; }
+
+/* ======= CASE CARDS ======= */
+.cases {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 32px 0;
+}
+.case-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.case-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--navy), var(--gold));
+}
+.case-tag {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: var(--navy);
+  color: var(--cream);
+  padding: 3px 8px;
+  border-radius: 3px;
+  margin-bottom: 12px;
+  letter-spacing: 0.06em;
+}
+.case-title {
+  font-family: 'Fraunces', serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.case-desc {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+.case-stat {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--navy);
+  background: var(--cream);
+  padding: 8px 12px;
+  border-radius: 4px;
+  border-left: 2px solid var(--gold);
+}
+
+/* ======= BEFORE/AFTER STORY COMPARISON ======= */
+.story-comp {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 36px 0;
+  position: relative;
+}
+.story-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 28px 30px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.story-card.before {
+  background: linear-gradient(135deg, #FBEEF1, #fff);
+  border-color: #E8C4CC;
+}
+.story-card.after {
+  background: linear-gradient(135deg, #E8F0EA, #fff);
+  border-color: #BFD4C4;
+}
+.story-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed rgba(20, 24, 43, 0.15);
+}
+.story-tag {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 3px;
+}
+.story-card.before .story-tag { background: var(--error); color: white; }
+.story-card.after .story-tag { background: var(--success); color: white; }
+.story-icon {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 20px;
+  font-weight: 600;
+}
+.story-card.before .story-icon { color: var(--error); }
+.story-card.after .story-icon { color: var(--success); }
+.story-text {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink);
+  margin-bottom: 16px;
+  flex: 1;
+}
+.story-verdict {
+  font-size: 13px;
+  line-height: 1.55;
+  padding: 12px 14px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.6);
+  font-weight: 500;
+}
+.story-card.before .story-verdict { color: #7A1F32; border-left: 3px solid var(--error); }
+.story-card.after .story-verdict { color: #1F4A35; border-left: 3px solid var(--success); }
+
+/* ======= PRINCIPLES (numbered) ======= */
+.principles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin: 32px 0;
+}
+.principle {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 24px 26px;
+  position: relative;
+  transition: all 0.25s;
+}
+.principle:hover {
+  border-color: var(--navy-soft);
+  box-shadow: 0 4px 14px rgba(20, 24, 43, 0.06);
+  transform: translateY(-2px);
+}
+.principle-num {
+  position: absolute;
+  top: -14px;
+  left: 22px;
+  width: 36px;
+  height: 36px;
+  background: var(--navy);
+  color: var(--gold-soft);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 16px;
+  border: 3px solid var(--cream);
+}
+.principle-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--navy);
+  margin: 6px 0 10px;
+  letter-spacing: -0.005em;
+}
+.principle-body {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* ======= PYRAMID (inverted) ======= */
+.pyramid {
+  margin: 32px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pyramid-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+.pyramid-level {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 14px 20px;
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  min-width: 100px;
+}
+.pyramid-level-1 { background: var(--navy-deep); }
+.pyramid-level-2 { background: var(--navy); }
+.pyramid-level-3 { background: var(--navy-soft); }
+.pyramid-level-4 { background: #4A5680; }
+.pyramid-content {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.pyramid-content:hover { background: var(--cream); border-color: var(--gold); }
+.pyramid-content-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.pyramid-content-detail {
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.pyramid-row.r1 .pyramid-content { width: 100%; }
+.pyramid-row.r2 .pyramid-content { width: 90%; }
+.pyramid-row.r3 .pyramid-content { width: 75%; }
+.pyramid-row.r4 .pyramid-content { width: 60%; }
+
+/* ======= AUDIENCE SWITCHER ======= */
+.audience {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 28px 30px;
+  margin: 32px 0;
+  box-shadow: 0 2px 8px rgba(20, 24, 43, 0.04);
+}
+.audience-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 19px;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.audience-sub {
+  color: var(--ink-soft);
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+.audience-tabs {
+  display: flex;
+  gap: 6px;
+  background: var(--cream-deep);
+  border-radius: 8px;
+  padding: 5px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.audience-tab {
+  flex: 1;
+  min-width: 140px;
+  padding: 12px 14px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: center;
+}
+.audience-tab span.tab-emoji {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 18px;
+  font-weight: 500;
+}
+.audience-tab span.tab-label {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.audience-tab.active {
+  background: var(--navy);
+  color: var(--cream);
+  box-shadow: 0 2px 8px rgba(11, 19, 48, 0.18);
+}
+.audience-tab.active span.tab-emoji { color: var(--gold-soft); }
+.audience-narrative {
+  background: var(--cream);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  padding: 22px 26px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ink);
+  min-height: 200px;
+  display: none;
+}
+.audience-narrative.active { display: block; animation: fadein 0.3s ease; }
+.audience-narrative strong { color: var(--navy); font-style: normal; font-weight: 600; }
+.audience-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(20, 24, 43, 0.12);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+}
+.audience-meta-item { display: flex; gap: 6px; }
+.audience-meta-item strong { color: var(--navy); font-style: normal; font-weight: 600; }
+@keyframes fadein { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ======= AUDIENCE TABLE ======= */
+.audience-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(20, 24, 43, 0.05);
+  font-size: 13.5px;
+}
+.audience-table th, .audience-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+}
+.audience-table th {
+  background: var(--navy);
+  color: var(--cream);
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.audience-table td.row-label {
+  background: var(--cream-deep);
+  font-weight: 600;
+  color: var(--navy);
+  font-family: 'Fraunces', serif;
+  font-size: 13px;
+  width: 160px;
+}
+.audience-table tr:last-child td { border-bottom: none; }
+
+/* ======= ETHICAL ERRORS CARDS ======= */
+.errors-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 32px 0; }
+.eth-error {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+.eth-error:hover {
+  border-color: var(--navy-soft);
+  box-shadow: 0 6px 20px rgba(20, 24, 43, 0.06);
+}
+.eth-error-header {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 20px 24px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 18px;
+  align-items: center;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+.eth-error-num {
+  width: 48px;
+  height: 48px;
+  background: var(--error);
+  color: white;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.eth-error-title {
+  font-family: 'Fraunces', serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+.eth-error-claim {
+  font-style: italic;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.eth-error-toggle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--cream-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--navy);
+  transition: transform 0.25s;
+  flex-shrink: 0;
+}
+.eth-error.open .eth-error-toggle { transform: rotate(45deg); background: var(--gold); color: var(--cream); }
+.eth-error-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+.eth-error.open .eth-error-body { max-height: 1800px; }
+.eth-error-body-inner {
+  padding: 0 24px 24px 90px;
+  border-top: 1px dashed var(--line);
+  padding-top: 20px;
+}
+.eth-section { margin-top: 16px; }
+.eth-section:first-child { margin-top: 0; }
+.eth-section-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.eth-section p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+.eth-section ul {
+  margin-top: 8px;
+  padding-left: 20px;
+}
+.eth-section li {
+  font-size: 14px;
+  line-height: 1.55;
+  margin-bottom: 6px;
+}
+.eth-fix {
+  background: rgba(46, 107, 79, 0.08);
+  border-left: 3px solid var(--success);
+  padding: 14px 16px;
+  border-radius: 0 6px 6px 0;
+  margin-top: 12px;
+}
+.eth-fix .eth-section-label { color: var(--success); }
+
+/* ======= CHECKLIST ======= */
+.checklist {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 28px 32px;
+  margin: 32px 0;
+  position: relative;
+}
+.checklist::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold), var(--navy));
+  border-radius: 10px 10px 0 0;
+}
+.checklist-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 19px;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.checklist-sub {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-bottom: 20px;
+}
+.checklist-list { list-style: none; }
+.checklist-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  padding: 11px 0;
+  border-bottom: 1px dashed var(--line-soft);
+  font-size: 14px;
+  line-height: 1.55;
+  cursor: pointer;
+  color: var(--ink);
+  transition: all 0.2s;
+}
+.checklist-list li:last-child { border-bottom: none; }
+.checklist-list li:hover { color: var(--navy); }
+.checklist-checkbox {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.checklist-list li.checked .checklist-checkbox {
+  background: var(--success);
+  border-color: var(--success);
+}
+.checklist-list li.checked .checklist-checkbox::after {
+  content: '✓';
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+.checklist-list li.checked { color: var(--ink-soft); text-decoration: line-through; }
+
+/* ======= EXERCISE ======= */
+.exercise {
+  background: white;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  padding: 28px 32px;
+  margin: 32px 0;
+}
+.exercise-tag {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.exercise h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  color: var(--navy);
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+.exercise ol, .exercise ul {
+  padding-left: 22px;
+  margin-bottom: 0;
+}
+.exercise li {
+  margin-bottom: 10px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.exercise-quote {
+  background: var(--cream);
+  padding: 16px 20px;
+  border-radius: 6px;
+  font-style: italic;
+  color: var(--ink);
+  border-left: 3px solid var(--error);
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 14px 0;
+}
+
+/* ======= PROMPT CARDS (terminal-style) ======= */
+.prompt-card {
+  background: #0B1330;
+  color: var(--cream);
+  border-radius: 10px;
+  padding: 22px 26px;
+  margin: 24px 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.65;
+  border-left: 4px solid var(--gold);
+  position: relative;
+  overflow-x: auto;
+}
+.prompt-card::before {
+  content: '🤖';
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-size: 18px;
+  opacity: 0.6;
+}
+.prompt-tag {
+  display: inline-block;
+  font-size: 11px;
+  background: var(--gold);
+  color: var(--navy-deep);
+  padding: 3px 10px;
+  border-radius: 3px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  font-family: 'Manrope', sans-serif;
+}
+.prompt-card pre {
+  white-space: pre-wrap;
+  color: rgba(251, 247, 240, 0.92);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+.prompt-card strong { color: var(--gold-soft); font-weight: 600; }
+
+/* ======= PROMPT COMPARISON ======= */
+.prompt-comp {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 24px 0;
+}
+.prompt-side {
+  border-radius: 8px;
+  padding: 20px 22px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.prompt-side.bad {
+  background: linear-gradient(135deg, #FBEEF1, #fff);
+  border: 1px solid #E8C4CC;
+}
+.prompt-side.good {
+  background: linear-gradient(135deg, #E8F0EA, #fff);
+  border: 1px solid #BFD4C4;
+}
+.prompt-side-tag {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 3px;
+  margin-bottom: 12px;
+  display: inline-block;
+}
+.prompt-side.bad .prompt-side-tag { background: var(--error); color: white; }
+.prompt-side.good .prompt-side-tag { background: var(--success); color: white; }
+.prompt-side-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ink);
+  font-style: italic;
+}
+
+/* ======= IA CAPABILITIES + LIMITS ======= */
+.capability-card, .limit-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin: 12px 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.capability-card { border-left: 4px solid var(--success); }
+.limit-card { border-left: 4px solid var(--error); }
+.cap-num, .lim-num {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.cap-num { background: var(--success); color: white; }
+.lim-num { background: var(--error); color: white; }
+.cap-title, .lim-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.cap-detail, .lim-detail {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+.lim-consequence {
+  background: var(--cream-deep);
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  border-left: 2px solid var(--gold);
+  color: var(--ink);
+  margin-top: 8px;
+}
+.lim-consequence strong { color: var(--navy); }
+
+/* ======= PIPELINE (9 steps) ======= */
+.pipeline {
+  position: relative;
+  margin: 32px 0;
+  padding: 16px 0;
+}
+.pipeline-row {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 18px;
+  align-items: stretch;
+  margin-bottom: 10px;
+  position: relative;
+}
+.pipeline-num {
+  width: 60px;
+  height: 60px;
+  background: var(--navy);
+  color: var(--gold-soft);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 20px;
+  border: 3px solid var(--cream);
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+}
+.pipeline-row:not(:last-child) .pipeline-num::after {
+  content: '';
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 18px;
+  background: linear-gradient(to bottom, var(--navy), transparent);
+}
+.pipeline-content {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px 22px;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.pipeline-content:hover {
+  background: var(--cream-deep);
+  border-color: var(--gold);
+  transform: translateX(4px);
+}
+.pipeline-stage {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.pipeline-output {
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.pipeline-row.completed .pipeline-num { background: var(--gold); color: var(--navy-deep); }
+.pipeline-row.completed .pipeline-content { background: rgba(201, 160, 78, 0.06); border-color: var(--gold); }
+
+/* ======= RUBRIC TABLE (interactive) ======= */
+.rubric-wrap {
+  margin: 32px 0;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.rubric-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.rubric-table th, .rubric-table td {
+  padding: 14px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--line-soft);
+  border-right: 1px solid var(--line-soft);
+  vertical-align: top;
+  line-height: 1.55;
+}
+.rubric-table th {
+  background: var(--navy);
+  color: var(--cream);
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.rubric-table th.criterion-h { background: var(--navy-deep); }
+.rubric-table th.lvl-1 { background: #7A1F32; }
+.rubric-table th.lvl-2 { background: #8B5E20; }
+.rubric-table th.lvl-3 { background: #1F4A35; }
+.rubric-table th.lvl-4 { background: #15224A; border-top: 3px solid var(--gold); }
+.rubric-table td.crit-label {
+  background: var(--cream-deep);
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--navy);
+  width: 18%;
+}
+.rubric-table tr:last-child td { border-bottom: none; }
+.rubric-table td:last-child { border-right: none; }
+.rubric-cell {
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.rubric-cell:hover {
+  background: var(--cream);
+}
+.rubric-cell.selected {
+  background: var(--gold);
+  color: var(--navy-deep);
+  font-weight: 500;
+}
+.rubric-score {
+  margin-top: 18px;
+  padding: 16px 20px;
+  background: var(--navy-deep);
+  color: var(--cream);
+  border-radius: 0 0 10px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.rubric-score-label {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  font-weight: 600;
+}
+.rubric-score-value {
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--cream);
+  letter-spacing: -0.01em;
+}
+.rubric-score-classification {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--gold-soft);
+}
+.rubric-reset {
+  background: rgba(201, 160, 78, 0.15);
+  border: 1px solid rgba(201, 160, 78, 0.3);
+  color: var(--gold-soft);
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.rubric-reset:hover { background: rgba(201, 160, 78, 0.25); }
+
+/* ======= APA TEMPLATE CARDS ======= */
+.apa-tpl {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 26px 30px;
+  margin: 20px 0;
+  border-left: 4px solid var(--navy);
+  position: relative;
+}
+.apa-tpl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.apa-tpl-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--navy);
+}
+.apa-tpl-tag {
+  font-size: 11px;
+  background: var(--cream-deep);
+  color: var(--navy);
+  padding: 4px 10px;
+  border-radius: 3px;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+.apa-tpl-text {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--cream);
+  padding: 18px 22px;
+  border-radius: 6px;
+  border-left: 3px solid var(--gold);
+}
+.apa-tpl-text strong { color: var(--navy); font-style: normal; font-weight: 600; }
+.apa-copy {
+  margin-top: 10px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--navy);
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.apa-copy:hover { background: var(--navy); color: var(--cream); }
+.apa-copy.copied { background: var(--success); color: white; border-color: var(--success); }
+
+/* ======= TRIAD CALLOUT ======= */
+.triad {
+  background: linear-gradient(135deg, var(--navy-deep), var(--navy));
+  color: var(--cream);
+  padding: 40px 44px;
+  border-radius: 12px;
+  margin: 40px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.triad::before, .triad::after {
+  content: '';
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 160, 78, 0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+.triad::before { top: -80px; right: -80px; }
+.triad::after { bottom: -80px; left: -80px; }
+.triad-label {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+.triad h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  font-weight: 500;
+  margin-bottom: 16px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+.triad-formula {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 32px;
+  color: var(--gold-soft);
+  font-weight: 500;
+  margin: 24px 0;
+  letter-spacing: 0.01em;
+}
+.triad-formula span.plus { color: var(--gold); font-weight: 700; }
+.triad p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(251, 247, 240, 0.85);
+  max-width: 640px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* ======= PULL QUOTE ======= */
+.pull-quote {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--navy);
+  padding: 32px 40px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 40px 0;
+  position: relative;
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+.pull-quote::before, .pull-quote::after {
+  content: '';
+  position: absolute;
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.pull-quote::before { top: -1px; }
+.pull-quote::after { bottom: -1px; }
+
+/* ======= GLOSSARY ======= */
+.glossary { display: grid; grid-template-columns: 1fr; gap: 4px; margin: 32px 0; }
+.gloss-item {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.gloss-header {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+}
+.gloss-term {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--navy);
+}
+.gloss-arrow {
+  color: var(--gold);
+  font-size: 14px;
+  transition: transform 0.25s;
+}
+.gloss-item.open .gloss-arrow { transform: rotate(90deg); }
+.gloss-body { max-height: 0; overflow: hidden; transition: max-height 0.3s; }
+.gloss-item.open .gloss-body { max-height: 300px; }
+.gloss-body-inner {
+  padding: 0 20px 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* ======= COURSE COMPLETION BADGE ======= */
+.completion {
+  background: linear-gradient(135deg, var(--cream-deep), var(--cream));
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+  padding: 40px 44px;
+  margin: 40px 0;
+  text-align: center;
+  position: relative;
+}
+.completion-medal {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-soft));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  border: 4px solid white;
+  box-shadow: 0 6px 20px rgba(201, 160, 78, 0.3);
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 36px;
+  color: var(--navy-deep);
+  font-weight: 600;
+}
+.completion h3 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 26px;
+  color: var(--navy-deep);
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+.completion p {
+  font-size: 15px;
+  color: var(--ink-soft);
+  line-height: 1.65;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ======= FOOTER ======= */
+.footer {
+  background: var(--navy-deep);
+  color: var(--cream);
+  padding: 60px 0 30px;
+  margin-top: 60px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+.footer-brand { display: flex; align-items: flex-start; gap: 16px; }
+.footer-brand img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.footer-brand-text {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--cream);
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+.footer-brand-sub {
+  font-size: 13px;
+  color: rgba(251, 247, 240, 0.65);
+  line-height: 1.5;
+}
+.footer-col h5 {
+  font-family: 'Fraunces', serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gold-soft);
+  margin-bottom: 14px;
+  letter-spacing: 0.04em;
+}
+.footer-col a {
+  display: block;
+  font-size: 13px;
+  color: rgba(251, 247, 240, 0.7);
+  text-decoration: none;
+  margin-bottom: 8px;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--gold-soft); }
+.footer-bottom {
+  padding-top: 28px;
+  border-top: 1px solid rgba(251, 247, 240, 0.1);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: rgba(251, 247, 240, 0.5);
+}
+.footer-bottom a { color: var(--gold-soft); text-decoration: none; }
+.footer-bottom a:hover { text-decoration: underline; }
+
+/* ======= RESPONSIVE ======= */
+@media (max-width: 900px) {
+  .container { padding: 0 24px; }
+  .hero { padding: 50px 0 40px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-visual { max-width: 320px; margin: 0 auto; }
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--cream);
+    padding: 16px;
+    border-bottom: 1px solid var(--line);
+    gap: 4px;
+  }
+  .menu-toggle { display: block; }
+  .section { padding: 50px 0; }
+  .cases { grid-template-columns: 1fr; }
+  .story-comp { grid-template-columns: 1fr; }
+  .principles { grid-template-columns: 1fr; }
+  .prompt-comp { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+  .pyramid-row.r2 .pyramid-content,
+  .pyramid-row.r3 .pyramid-content,
+  .pyramid-row.r4 .pyramid-content { width: 100%; }
+  .audience-tabs { flex-direction: column; }
+  .audience-tab { flex-direction: row; justify-content: flex-start; gap: 10px; }
+  .audience-table { font-size: 12px; }
+  .audience-table td.row-label { width: auto; }
+  .rubric-table { font-size: 11.5px; }
+  .rubric-table th, .rubric-table td { padding: 10px 8px; }
+  .triad h3 { font-size: 22px; }
+  .triad-formula { font-size: 22px; }
+  .pull-quote { padding: 24px; font-size: 18px; }
+}
+
+@media (max-width: 600px) {
+  .audience-table { display: block; overflow-x: auto; white-space: nowrap; }
+  .rubric-wrap { overflow-x: auto; }
+  .rubric-table { min-width: 700px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAVIGATION ===================== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-brand">
+      <img src="data:image/jpeg;base64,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" alt="Logo IEFPI">
+      <div>
+        <div class="nav-brand-text">IEFPI</div>
+        <div class="nav-brand-sub">Sesión 3 · de 3 · Final</div>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#tema-1">T1 · Principios</a></li>
+      <li><a href="#tema-2">T2 · Audiencias</a></li>
+      <li><a href="#tema-3">T3 · Ética</a></li>
+      <li><a href="#tema-4">T4 · IA</a></li>
+      <li><a href="#tema-5">T5 · Proyecto</a></li>
+      <li><a href="#glosario">Glosario</a></li>
+      <li><a href="https://www.iefpi.com.mx" target="_blank" rel="noopener" class="nav-cta">iefpi.com.mx</a></li>
+    </ul>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">Guía del estudiante · Sesión 3 de 3 · Final</div>
+        <h1>Storytelling de datos: del <em>resultado estadístico</em> a la <em>decisión</em></h1>
+        <p class="hero-lead">
+          La sesión que cierra el curso. Aprenderemos a transformar resultados técnicos en narrativas
+          que mueven a la acción sin sacrificar precisión ni honestidad. Tres audiencias, cinco
+          principios, cinco errores éticos a evitar — y un proyecto integrador que sintetiza todo el pipeline.
+        </p>
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <span class="hero-meta-label">Duración</span>
+            <span class="hero-meta-value">2 horas (120 min)</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-label">Casos aplicados</span>
+            <span class="hero-meta-value">ECA · BI StreamCloud</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-label">Entregable</span>
+            <span class="hero-meta-value">Proyecto integrador</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <span class="hero-decoration hero-dec-1">situación</span>
+        <span class="hero-decoration hero-dec-2">resolución</span>
+        <span class="hero-decoration hero-dec-3">complicación</span>
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <radialGradient id="bgGrad" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" stop-color="#2A3669"/>
+              <stop offset="100%" stop-color="#0B1330"/>
+            </radialGradient>
+            <linearGradient id="goldStroke" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stop-color="#E6C988"/>
+              <stop offset="100%" stop-color="#C9A04E"/>
+            </linearGradient>
+          </defs>
+          <circle cx="200" cy="200" r="180" fill="url(#bgGrad)" />
+          <circle cx="200" cy="200" r="172" fill="none" stroke="rgba(230, 201, 136, 0.25)" stroke-width="1"/>
+          <circle cx="200" cy="200" r="160" fill="none" stroke="rgba(230, 201, 136, 0.12)" stroke-width="1"/>
+
+          <!-- Inverted pyramid: 4 stacked trapezoids -->
+          <g transform="translate(200, 225)">
+            <!-- Level 1 (top, widest) -->
+            <polygon points="-110,-90 110,-90 88,-50 -88,-50" fill="none" stroke="url(#goldStroke)" stroke-width="2" />
+            <text x="0" y="-66" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-weight="500" font-size="13" fill="#E6C988">hallazgo principal</text>
+            <!-- Level 2 -->
+            <polygon points="-88,-46 88,-46 66,-6 -66,-6" fill="none" stroke="url(#goldStroke)" stroke-width="1.8" />
+            <text x="0" y="-22" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-weight="500" font-size="12" fill="#FBF7F0">magnitud + IC</text>
+            <!-- Level 3 -->
+            <polygon points="-66,-2 66,-2 44,38 -44,38" fill="none" stroke="url(#goldStroke)" stroke-width="1.6" />
+            <text x="0" y="22" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-weight="500" font-size="12" fill="rgba(251,247,240,0.8)">robustez</text>
+            <!-- Level 4 (bottom, narrowest) -->
+            <polygon points="-44,42 44,42 22,82 -22,82" fill="none" stroke="url(#goldStroke)" stroke-width="1.4" />
+            <text x="0" y="66" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-weight="500" font-size="11" fill="rgba(251,247,240,0.65)">límites</text>
+          </g>
+
+          <!-- Static title at top — avoids overlap with pyramid edges -->
+          <text x="200" y="50" text-anchor="middle" font-family="Fraunces, serif" font-size="11" font-weight="500" fill="#C9A04E" letter-spacing="2.5">PIRÁMIDE INVERTIDA</text>
+          <text x="200" y="68" text-anchor="middle" font-family="Fraunces, serif" font-size="11" font-style="italic" font-weight="400" fill="#E6C988" letter-spacing="2">del storytelling estadístico</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== INTRODUCCIÓN ===================== -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Apertura · Bloque A</span>
+      <h2>¿Qué <em>aprenderás</em> en esta sesión final?</h2>
+      <p class="section-lead">
+        En las Sesiones 1 y 2 aprendimos a calcular e interpretar correctamente los indicadores
+        estadísticos fundamentales. Ahora enfrentamos el reto más difícil: <strong>comunicarlos</strong>.
+        Una estadística que nadie entiende no informa — solo inunda. Al finalizar serás capaz de
+        aplicar los cinco principios del storytelling estadístico riguroso, construir narrativas
+        diferenciadas para tres audiencias-tipo, identificar y corregir cinco errores éticos
+        frecuentes, usar la IA como redactor supervisado, y completar el pipeline integral del dato al
+        relato con el proyecto final del curso.
+      </p>
+    </div>
+
+    <h3 class="sub">Recordatorio de los dos casos del curso</h3>
+    <div class="cases">
+      <div class="case-card">
+        <span class="case-tag">CASO 1 · ECA</span>
+        <h4 class="case-title">Atenolol-X vs. Placebo</h4>
+        <p class="case-desc">Ensayo clínico aleatorizado doble ciego (PAS), n = 160, 12 semanas. Diseño <strong>experimental</strong> · permite inferencia <em>causal</em>.</p>
+        <div class="case-stat">d = −0.74 · IC95% [−1.06, −0.42]<br>diferencia = −8.21 mmHg · p &lt; .001</div>
+      </div>
+      <div class="case-card">
+        <span class="case-tag">CASO 2 · BI</span>
+        <h4 class="case-title">CSAT → CLV en StreamCloud</h4>
+        <p class="case-desc">Regresión lineal sobre 180 cuentas B2B. Diseño <strong>observacional</strong> · solo permite inferencia <em>asociativa</em>.</p>
+        <div class="case-stat">β₁ = $7,470 · IC95% [$5,379, $9,561]<br>R² = 0.218 · 42 cuentas con CSAT &lt; 7</div>
+      </div>
+    </div>
+
+    <div class="teacher">
+      <div class="teacher-badge">i</div>
+      <div class="teacher-content">
+        <div class="teacher-label">Voz del docente</div>
+        <p>Hay una idea que atraviesa todo el curso y se cristaliza en esta sesión final: los datos sin
+        narrativa no producen decisiones, y la narrativa sin rigor estadístico produce decisiones equivocadas.
+        Esta sesión es donde la triada del curso — <strong>p-valor + tamaño del efecto + narrativa honesta</strong> —
+        se vuelve operativa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TEMA 1: PRINCIPIOS DE STORYTELLING ===================== -->
+<section class="section section-alt" id="tema-1">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Tema 1 · Del número a la narrativa</span>
+      <h2>Los cinco principios del <em>storytelling estadístico</em> riguroso</h2>
+      <p class="section-lead">
+        El storytelling estadístico no es simplificar los datos hasta hacerlos irreconocibles, ni
+        adornarlos con visualizaciones llamativas. Es el proceso de <strong>seleccionar, jerarquizar,
+        contextualizar, ser honesto y conectar con la decisión</strong>.
+      </p>
+    </div>
+
+    <h3 class="sub">1.1 Por qué la estadística sin narrativa no funciona</h3>
+    <p>Considere los dos siguientes reportes del <em>mismo</em> hallazgo del ECA Atenolol-X:</p>
+
+    <div class="story-comp">
+      <div class="story-card before">
+        <div class="story-card-head">
+          <span class="story-tag">✗ Sin narrativa</span>
+          <span class="story-icon">Reporte técnico</span>
+        </div>
+        <p class="story-text">
+          «Se realizó una prueba t de Student para muestras independientes. El resultado fue t(158) =
+          −4.70, p &lt; .001, d de Cohen = −0.74 con IC95% [−1.06, −0.42]. Se rechaza H₀ con α = .05.»
+        </p>
+        <div class="story-verdict">
+          <strong>Problema:</strong> solo comprensible para estadísticos. El comité directivo no puede
+          tomar ninguna decisión con este texto. Los números son correctos pero no informan.
+        </div>
+      </div>
+      <div class="story-card after">
+        <div class="story-card-head">
+          <span class="story-tag">✓ Con storytelling</span>
+          <span class="story-icon">Narrativa rigurosa</span>
+        </div>
+        <p class="story-text">
+          «Los pacientes tratados con Atenolol-X redujeron su presión arterial sistólica en promedio
+          <strong>8.2 mmHg más</strong> que el grupo placebo — una diferencia clínicamente significativa
+          que, con alta confianza estadística, va de <strong>4.8 a 11.7 mmHg</strong>. El efecto es
+          robusto y consistente en toda la muestra.»
+        </p>
+        <div class="story-verdict">
+          <strong>Logro:</strong> cualquier médico o directivo entiende el hallazgo, su magnitud y su
+          confiabilidad — y puede actuar. La precisión estadística se mantiene; solo cambia el envoltorio.
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub">1.2 Los cinco principios — en una mirada</h3>
+
+    <div class="principles">
+      <div class="principle">
+        <div class="principle-num">1</div>
+        <h4 class="principle-title">Una sola idea central</h4>
+        <p class="principle-body">Cada comunicación estadística debe tener un único mensaje principal
+        — la «frase titular» que resume el hallazgo más importante. Todo lo demás es soporte de esa idea.</p>
+      </div>
+      <div class="principle">
+        <div class="principle-num">2</div>
+        <h4 class="principle-title">Del número al mundo real</h4>
+        <p class="principle-body">Los estadísticos deben traducirse a unidades que la audiencia ya
+        comprende y valora. La diferencia entre <em>d = 0.74</em> y <em>«8.2 mmHg»</em> no es solo de
+        vocabulario — es la diferencia entre un dato abstracto y un resultado que puede salvar vidas.</p>
+      </div>
+      <div class="principle">
+        <div class="principle-num">3</div>
+        <h4 class="principle-title">Jerarquía de la información</h4>
+        <p class="principle-body">No toda la información estadística tiene el mismo peso para la
+        audiencia. La estructura de una buena narrativa sigue una <em>pirámide invertida</em>: de lo
+        más importante a lo más técnico.</p>
+      </div>
+      <div class="principle">
+        <div class="principle-num">4</div>
+        <h4 class="principle-title">Honestidad sobre la incertidumbre</h4>
+        <p class="principle-body">El storytelling no es hacer que los datos suenen más contundentes de
+        lo que son. La confianza de la audiencia se construye siendo explícito sobre lo que <em>no</em>
+        sabemos, no ocultándolo.</p>
+      </div>
+      <div class="principle">
+        <div class="principle-num">5</div>
+        <h4 class="principle-title">Conectar con la decisión</h4>
+        <p class="principle-body">El hallazgo estadístico solo cobra valor cuando conecta con una
+        acción que la audiencia puede tomar. Toda narrativa estadística debe terminar respondiendo:
+        <em>¿y entonces qué hacemos?</em></p>
+      </div>
+      <div class="principle">
+        <div class="principle-num">★</div>
+        <h4 class="principle-title">La regla de traducción</h4>
+        <p class="principle-body"><em>d de Cohen</em> → diferencia en mmHg, USD, puntos.
+        <em>R²</em> → «X% de la variación se explica».
+        <em>IC del β₁</em> → «el efecto podría ser tan conservador como… o tan optimista como…».
+        Nunca reporte solo el estadístico estandarizado.</p>
+      </div>
+    </div>
+
+    <h3 class="sub">1.3 La pirámide invertida de información</h3>
+    <p>La jerarquía de cuatro niveles ordena la narrativa de mayor a menor relevancia para la audiencia.
+    <strong style="color:var(--navy);">Haz clic en cada nivel</strong> para ver su detalle.</p>
+
+    <div class="pyramid">
+      <div class="pyramid-row r1">
+        <div class="pyramid-level pyramid-level-1">Nivel 1</div>
+        <div class="pyramid-content" onclick="pyramidPulse(this)">
+          <div class="pyramid-content-title">Hallazgo principal en una oración</div>
+          <div class="pyramid-content-detail">El resultado más importante, en palabras simples y unidades reales. Sin tecnicismos. Es la «frase titular» del análisis.</div>
+        </div>
+      </div>
+      <div class="pyramid-row r2">
+        <div class="pyramid-level pyramid-level-2">Nivel 2</div>
+        <div class="pyramid-content" onclick="pyramidPulse(this)">
+          <div class="pyramid-content-title">Magnitud e incertidumbre</div>
+          <div class="pyramid-content-detail">El tamaño del efecto en unidades reales con el rango de confianza (IC). ¿Cuánto? ¿Con qué precisión?</div>
+        </div>
+      </div>
+      <div class="pyramid-row r3">
+        <div class="pyramid-level pyramid-level-3">Nivel 3</div>
+        <div class="pyramid-content" onclick="pyramidPulse(this)">
+          <div class="pyramid-content-title">Robustez estadística</div>
+          <div class="pyramid-content-detail">p-valor, potencia y supuestos verificados — para quien necesita saber que el resultado es sólido.</div>
+        </div>
+      </div>
+      <div class="pyramid-row r4">
+        <div class="pyramid-level pyramid-level-4">Nivel 4</div>
+        <div class="pyramid-content" onclick="pyramidPulse(this)">
+          <div class="pyramid-content-title">Limitaciones y próximos pasos</div>
+          <div class="pyramid-content-detail">Qué no puede decir el estudio, qué diseño lo confirmaría, qué se necesita antes de escalar.</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub">1.4 El modelo SCR · Situación → Complicación → Resolución</h3>
+    <div class="def-card">
+      <div class="def-card-label">Estructura narrativa de McKinsey adaptada a estadística</div>
+      <h4>El modelo SCR funciona excepcionalmente bien para reportes estadísticos</h4>
+      <p style="margin-top:14px;"><strong>Situación (S):</strong> ¿Cuál es el contexto del análisis? ¿Qué pregunta se estaba respondiendo?</p>
+      <p style="margin-top:10px;"><strong>Complicación (C):</strong> ¿Qué descubrimos? ¿Qué problema o oportunidad revelan los datos?</p>
+      <p style="margin-top:10px;"><strong>Resolución (R):</strong> ¿Qué deberíamos hacer con este hallazgo? ¿Qué decisión sugieren los datos?</p>
+      <div class="formula" style="margin-top:18px;">
+        <strong>Aplicado al caso BI:</strong><br>
+        <strong>(S)</strong> Analizamos la relación entre satisfacción del cliente y valor de vida en 180 cuentas empresariales.<br>
+        <strong>(C)</strong> Encontramos que cada punto de CSAT se asocia con $7,470 USD adicionales de CLV, y el 23% del portafolio tiene CSAT por debajo del umbral crítico de 7.<br>
+        <strong>(R)</strong> Recomendamos un programa de Customer Success focalizado en esas 42 cuentas, con un piloto controlado para confirmar causalidad antes de escalar.
+      </div>
+    </div>
+
+    <h3 class="sub">1.5 Conectar el hallazgo con la decisión</h3>
+
+    <table class="audience-table">
+      <thead>
+        <tr><th>Hallazgo estadístico</th><th>Decisión conectada</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="row-label">ECA: d = −0.74, IC95% [−1.06, −0.42]</td><td>Aprobar el protocolo de Atenolol-X para pacientes con hipertensión grado II.</td></tr>
+        <tr><td class="row-label">BI: β₁ = $7,470, IC95% [$5,379, $9,561]</td><td>Diseñar programa de Customer Success focalizado en cuentas con CSAT &lt; 7.</td></tr>
+        <tr><td class="row-label">BI: diseño observacional, no causal</td><td>Aprobar piloto controlado antes de invertir más de $1M USD en el programa.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="exercise">
+      <div class="exercise-tag">✏ Ejercicio 1.1 · Del estadístico al titular</div>
+      <h3>Redacte el titular y la frase de magnitud</h3>
+      <p>Para cada resultado estadístico, redacte: <strong>(a)</strong> el titular de una oración (Nivel 1 de la pirámide), y <strong>(b)</strong> la frase de Nivel 2 que añade magnitud e incertidumbre. No use tecnicismos en el titular.</p>
+      <ol>
+        <li><strong>ECA:</strong> t(158) = −4.70, p &lt; .001, d = −0.74, diferencia de medias = −8.21 mmHg, IC95% [−11.66, −4.76]</li>
+        <li><strong>BI:</strong> β₁ = $7,470, IC95% [$5,379, $9,561], p &lt; .001, R² = 0.218</li>
+        <li><strong>BI adicional:</strong> 42 cuentas con CSAT &lt; 7 representan $2.6M USD de CLV en riesgo</li>
+      </ol>
+      <p style="margin-top:18px;"><strong>Pregunta de reflexión:</strong> ¿Cómo cambia su titular si la audiencia es (a) un comité regulatorio, (b) un consejo de directores, o (c) el equipo de ventas? ¿La idea central cambia o solo cambia cómo se expresa?</p>
+    </div>
+
+    <div class="prompt-card">
+      <span class="prompt-tag">Prompt Copiloto 1.1 · Generación de titular estadístico</span>
+<pre>Actúa como un comunicador de datos experto en audiencias ejecutivas.
+Tienes este resultado estadístico del caso BI de StreamCloud:
+
+  β₁ = $7,470 USD por punto de CSAT
+  IC 95% = [$5,379, $9,561]
+  R² = 0.218, f² = 0.279
+  n = 180 cuentas B2B
+  Diseño: observacional (NO causal)
+
+Genera para este resultado:
+1. Un titular de una oración (máx. 20 palabras) para un consejo directivo
+2. La frase de soporte (Nivel 2) con magnitud e incertidumbre en USD
+3. Una advertencia de una oración sobre el alcance causal
+4. La recomendación de acción conectada al hallazgo
+
+Restricciones:
+- Prohibido usar: p-valor, regresión, f², β, IC en el titular
+- El titular debe invitar a la acción, no solo describir
+- La advertencia debe ser honesta pero no paralizante
+
+<strong>Al recibir la respuesta, verifica:</strong>
+¿El titular tiene una sola idea central?
+¿El Nivel 2 incluye el rango [$5,379, $9,561] y lo traduce a impacto de negocio?
+¿La advertencia causal es honesta sin destruir la utilidad del hallazgo?
+¿La recomendación es específica y accionable?</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TEMA 2: LAS TRES AUDIENCIAS ===================== -->
+<section class="section" id="tema-2">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Tema 2 · Las tres audiencias-tipo</span>
+      <h2>El mismo hallazgo, tres <em>narrativas</em> distintas</h2>
+      <p class="section-lead">
+        El error más frecuente en la comunicación estadística no es técnico: es de audiencia. Presentar
+        el mismo texto a un comité regulatorio, a un director de finanzas y al equipo de Customer Success
+        produce confusión en todos ellos. Cada audiencia tiene preguntas distintas, un umbral diferente
+        de tolerancia técnica, y espera que el análisis conecte con decisiones relevantes para su rol.
+      </p>
+    </div>
+
+    <h3 class="sub">2.1 Las tres audiencias y sus preguntas fundamentales</h3>
+
+    <table class="audience-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>Audiencia técnica</th>
+          <th>Audiencia directiva</th>
+          <th>Audiencia operativa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="row-label">¿Quiénes son?</td>
+          <td>Estadísticos, investigadores, metodólogos, revisores pares</td>
+          <td>Directores, consejo de administración, comité ejecutivo</td>
+          <td>Equipos de ventas, Customer Success, enfermería, operaciones</td>
+        </tr>
+        <tr>
+          <td class="row-label">Su pregunta real</td>
+          <td><em>«¿Qué tan sólido es el análisis?»</em></td>
+          <td><em>«¿Qué decidimos con esto?»</em></td>
+          <td><em>«¿Qué cambio concreto necesita mi equipo?»</em></td>
+        </tr>
+        <tr>
+          <td class="row-label">Tolerancia técnica</td>
+          <td><strong>Alta</strong> — quieren ver supuestos, diagnósticos, sensibilidades</td>
+          <td><strong>Baja</strong> — quieren el hallazgo y su impacto en el negocio</td>
+          <td><strong>Media</strong> — necesitan entender qué hacer, no por qué estadísticamente</td>
+        </tr>
+        <tr>
+          <td class="row-label">Vocabulario esperado</td>
+          <td>p-valor, IC, potencia, supuestos, tamaño del efecto, APA</td>
+          <td>ROI, riesgo, oportunidad, impacto, inversión, payback</td>
+          <td>Clientes, cuentas, puntos de CSAT, acciones, plazos, responsables</td>
+        </tr>
+        <tr>
+          <td class="row-label">Lo que más valoran</td>
+          <td>Rigor metodológico, transparencia en limitaciones, reproducibilidad</td>
+          <td>Claridad, cuantificación del riesgo e impacto, recomendación directa</td>
+          <td>Instrucciones claras, métricas de seguimiento, plazos realistas</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub">2.2 El mismo hallazgo del ECA Atenolol-X para tres audiencias</h3>
+    <p>Resultado central: <em>t(158) = −4.70, p &lt; .001, d = −0.74, IC95% de la diferencia [−11.66, −4.76] mmHg, potencia post-hoc = 0.997</em>.</p>
+
+    <div class="audience">
+      <div class="audience-title">Selector de audiencia · Caso 1 (ECA)</div>
+      <div class="audience-sub">Cambia entre las tres versiones para ver cómo el mismo hallazgo se reformula. Idea central inalterada; cambia solo el lenguaje y el énfasis.</div>
+      <div class="audience-tabs">
+        <button class="audience-tab active" onclick="switchAudience('eca', 'tecnica', this)">
+          <span class="tab-emoji">τ</span>
+          <span class="tab-label">Técnica</span>
+        </button>
+        <button class="audience-tab" onclick="switchAudience('eca', 'directiva', this)">
+          <span class="tab-emoji">δ</span>
+          <span class="tab-label">Directiva</span>
+        </button>
+        <button class="audience-tab" onclick="switchAudience('eca', 'operativa', this)">
+          <span class="tab-emoji">ο</span>
+          <span class="tab-label">Operativa</span>
+        </button>
+      </div>
+      <div class="audience-narrative active" id="eca-tecnica">
+        «El análisis comparó el cambio en PAS (mmHg) entre el grupo Atenolol-X (n = 80, M = −11.69, DE = 10.40) y el grupo placebo (n = 80, M = −3.48, DE = 11.66) mediante una prueba t de Student para muestras independientes. Se verificaron previamente los supuestos de normalidad (Shapiro-Wilk: p = .687 y p = .842 respectivamente) y homogeneidad de varianzas (Levene: F = 1.12, p = .293). El resultado fue t(158) = −4.70, p &lt; .001. El tamaño del efecto fue d de Cohen = −0.74 (IC95% [−1.06, −0.42]), clasificable como mediano-grande según convenciones de Cohen (1988). La potencia post-hoc con el efecto observado fue de 0.997. El efecto mínimo detectable con n = 80 por grupo, α = .05 y potencia = 0.80 fue d ≈ 0.45 (~4.97 mmHg). Se rechaza H₀ con α = .05. Los resultados son robustos ante la exclusión de observaciones influyentes (Cook's D).»
+        <div class="audience-meta">
+          <span class="audience-meta-item"><strong>Longitud:</strong> ~180 palabras</span>
+          <span class="audience-meta-item"><strong>Vocabulario:</strong> APA completo</span>
+          <span class="audience-meta-item"><strong>Foco:</strong> rigor y verificación</span>
+        </div>
+      </div>
+      <div class="audience-narrative" id="eca-directiva">
+        «Los pacientes tratados con Atenolol-X redujeron su presión arterial sistólica en <strong>8.2 mmHg más</strong> que los pacientes que recibieron placebo — una diferencia que, según la evidencia clínica establecida, tiene impacto cardiovascular significativo a largo plazo. Con alta confianza estadística, ese beneficio se sitúa entre <strong>4.8 y 11.7 mmHg adicionales</strong> de reducción. El estudio fue diseñado con el tamaño muestral adecuado para detectar diferencias de esta magnitud y los resultados son consistentes y replicables. El riesgo de que el resultado se deba al azar es inferior al 0.1%. <strong>Recomendamos la aprobación del protocolo</strong> para pacientes con hipertensión grado II con los criterios de inclusión del ensayo.»
+        <div class="audience-meta">
+          <span class="audience-meta-item"><strong>Longitud:</strong> ~110 palabras</span>
+          <span class="audience-meta-item"><strong>Vocabulario:</strong> impacto clínico</span>
+          <span class="audience-meta-item"><strong>Foco:</strong> decisión clara</span>
+        </div>
+      </div>
+      <div class="audience-narrative" id="eca-operativa">
+        «El estudio confirmó que Atenolol-X reduce la presión arterial en aproximadamente <strong>8 mmHg más</strong> que no tratar. Eso equivale a pasar de "presión alta" a "presión normal" en muchos pacientes del perfil del estudio. El efecto fue consistente: en prácticamente todos los pacientes del grupo tratamiento hubo reducción medible. <strong>Para el equipo:</strong> los pacientes que inicien este protocolo deben monitorear PAS a las <strong>6 y 12 semanas</strong>. Considerar ajuste de dosis si la reducción es menor a <strong>5 mmHg en la semana 6</strong>.»
+        <div class="audience-meta">
+          <span class="audience-meta-item"><strong>Longitud:</strong> ~80 palabras</span>
+          <span class="audience-meta-item"><strong>Vocabulario:</strong> instrucciones</span>
+          <span class="audience-meta-item"><strong>Foco:</strong> qué hacer y cuándo</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub">2.3 El mismo hallazgo del caso BI para tres audiencias</h3>
+    <p>Resultado central: <em>β₁ = $7,470, IC95% [$5,379, $9,561], R² = 0.218, 42 cuentas con CSAT &lt; 7</em>.</p>
+
+    <div class="audience">
+      <div class="audience-title">Selector de audiencia · Caso 2 (BI StreamCloud)</div>
+      <div class="audience-sub">Observa cómo aparece y desaparece el caveat causal según la audiencia, y cómo cambia la longitud y el detalle.</div>
+      <div class="audience-tabs">
+        <button class="audience-tab active" onclick="switchAudience('bi', 'tecnica', this)">
+          <span class="tab-emoji">τ</span>
+          <span class="tab-label">Técnica · Data Science</span>
+        </button>
+        <button class="audience-tab" onclick="switchAudience('bi', 'directiva', this)">
+          <span class="tab-emoji">δ</span>
+          <span class="tab-label">Directiva · Consejo</span>
+        </button>
+        <button class="audience-tab" onclick="switchAudience('bi', 'operativa', this)">
+          <span class="tab-emoji">ο</span>
+          <span class="tab-label">Operativa · Customer Success</span>
+        </button>
+      </div>
+      <div class="audience-narrative active" id="bi-tecnica">
+        «Se ajustó un modelo de regresión lineal simple (CLV ~ CSAT) sobre n = 180 cuentas B2B activas. El modelo resultó estadísticamente significativo: F(1, 178) = 49.66, p &lt; .001, R² = 0.218, R² ajustado = 0.214. El coeficiente β₁ = $7,470 USD (EE = $1,060, IC95% [$5,379, $9,561], t = 7.05, p &lt; .001) indica que cada punto adicional de CSAT se asocia con $7,470 USD de CLV adicional, ceteris paribus. El tamaño del efecto fue f² = 0.279 (mediano-grande). Los supuestos de normalidad de residuos (Shapiro-Wilk: W = 0.989, p = .200), homocedasticidad (Breusch-Pagan: p = .884) e independencia (Durbin-Watson = 1.79) fueron verificados. <strong>Importante: el diseño es observacional transversal, por lo que la interpretación causal no está justificada.</strong> Se identificaron potenciales confundidores (tipo de plan, sector, antigüedad) que deberían incorporarse en una especificación ampliada.»
+        <div class="audience-meta">
+          <span class="audience-meta-item"><strong>Longitud:</strong> ~170 palabras</span>
+          <span class="audience-meta-item"><strong>Vocabulario:</strong> APA + supuestos</span>
+          <span class="audience-meta-item"><strong>Foco:</strong> reproducibilidad</span>
+        </div>
+      </div>
+      <div class="audience-narrative" id="bi-directiva">
+        «Los datos muestran con claridad que la satisfacción del cliente y el valor que genera a largo plazo van de la mano: cada punto de mejora en CSAT <strong>se asocia con entre $5,400 y $9,600 USD adicionales</strong> de valor de vida por cuenta. Hoy tenemos <strong>42 cuentas por debajo del umbral crítico de satisfacción</strong>, lo que representa una exposición de $2.6M USD en CLV no capturado. Si mejoramos el CSAT promedio en un punto, el modelo proyecta $1.86M de valor adicional en 18 meses. El análisis es robusto estadísticamente. <strong>Una advertencia importante:</strong> aún no podemos afirmar con certeza que mejorar el CSAT <em>causa</em> directamente el incremento del CLV — la relación es fuerte, pero necesitamos un piloto controlado para descartarla como correlación y no como causa. <strong>Recomendamos aprobar el programa de Customer Success</strong> e incluir el componente de validación causal antes de comprometer inversiones superiores al millón de dólares.»
+        <div class="audience-meta">
+          <span class="audience-meta-item"><strong>Longitud:</strong> ~150 palabras</span>
+          <span class="audience-meta-item"><strong>Vocabulario:</strong> impacto financiero</span>
+          <span class="audience-meta-item"><strong>Foco:</strong> decisión con caveat</span>
+        </div>
+      </div>
+      <div class="audience-narrative" id="bi-operativa">
+        «El análisis identificó <strong>42 cuentas</strong> en nuestra base con puntuación de satisfacción menor a 7 sobre 10. Esas cuentas generan en promedio $35,000 USD menos de valor anual que las cuentas satisfechas. <strong>Su misión inmediata:</strong> priorizar esas 42 cuentas para revisión. Cada punto que logren subir el CSAT de esas cuentas puede representar entre <strong>$5,400 y $9,600 USD adicionales</strong> de valor por cliente. <strong>Concreto:</strong> con un CSAT promedio de 6.2 en el grupo de riesgo, llevarlas a 7.5 implicaría un impacto estimado de entre $480K y $850K USD de CLV adicional en el portafolio. El equipo recibirá la lista priorizada de cuentas, las métricas de seguimiento por cuenta y los protocolos de intervención antes del 15 del mes.»
+        <div class="audience-meta">
+          <span class="audience-meta-item"><strong>Longitud:</strong> ~120 palabras</span>
+          <span class="audience-meta-item"><strong>Vocabulario:</strong> acciones y métricas</span>
+          <span class="audience-meta-item"><strong>Foco:</strong> qué hacer con qué cuentas</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pull-quote">
+      La idea central no cambia entre audiencias. Lo que cambia es el lenguaje, el énfasis y la conexión con la decisión.
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-tag">✏ Ejercicio 2.1 · Taller de redacción tripartita</div>
+      <h3>El ejercicio central de la Sesión 3</h3>
+      <p>Trabaje individualmente con el caso que eligió en la tarea entre sesiones.</p>
+      <ol>
+        <li><strong>Paso 1:</strong> Elija uno de los dos casos (ECA o BI) y una de las tres audiencias.</li>
+        <li><strong>Paso 2:</strong> Redacte su versión de la narrativa estadística (máx. 150 palabras) siguiendo los cinco principios del Tema 1:
+          <ul style="margin-top:8px;">
+            <li>Una sola idea central en la primera oración</li>
+            <li>El hallazgo traducido a unidades reales con el IC</li>
+            <li>La estructura SCR (Situación → Complicación → Resolución)</li>
+            <li>Honestidad sobre la incertidumbre y limitaciones del diseño</li>
+            <li>Conectar con la decisión específica de su audiencia</li>
+          </ul>
+        </li>
+        <li><strong>Paso 3:</strong> Intercambie con un compañero y evalúe su texto con la rúbrica de la Sesión 3 (ver Tema 5).</li>
+      </ol>
+      <p style="margin-top:18px;"><strong>Criterio adicional de autoevaluación:</strong> ¿Podría su texto publicarse en (a) un artículo científico, (b) un memo ejecutivo, o (c) un correo al equipo? Si la respuesta a las tres es «no», revise qué elemento de la pirámide falta o sobra.</p>
+    </div>
+
+    <div class="prompt-card">
+      <span class="prompt-tag">Prompt Copiloto 2.1 · Narrativa tripartita completa</span>
+<pre>Actúa como un estadístico con experiencia en comunicación ejecutiva.
+Tienes los resultados completos del caso ECA Atenolol-X:
+
+  Diseño: ECA doble ciego, n=160 (80/grupo)
+  Grupos: Atenolol-X (M=-11.69, DE=10.40) vs. Placebo (M=-3.48, DE=11.66)
+  Diferencia: -8.21 mmHg, IC95% [-11.66, -4.76]
+  t(158)=-4.70, p<.001
+  d de Cohen=-0.74, IC95% [-1.06, -0.42]
+  Potencia post-hoc=0.997
+  Supuestos verificados; diseño experimental (permite inferencia causal)
+
+Genera TRES versiones del reporte de este resultado:
+
+<strong>VERSION A: Comité de revisión científica (metodólogos y estadísticos)</strong>
+  - Incluye todos los estadísticos en formato APA
+  - Menciona verificación de supuestos
+  - Discute limitaciones y generalización
+
+<strong>VERSION B: Consejo directivo hospitalario (sin formación estadística)</strong>
+  - Máximo 120 palabras
+  - Sin tecnicismos estadísticos
+  - Incluye impacto clínico en mmHg y recomendación de acción
+
+<strong>VERSION C: Equipo de enfermería y farmacia (operativo)</strong>
+  - Instrucciones concretas de seguimiento
+  - Umbrales de monitoreo en mmHg
+  - Sin mencionar p-valor ni d de Cohen
+
+Regla global: ninguna versión puede afirmar más de lo que los datos permiten.
+
+<strong>Al recibir las tres versiones, verifica:</strong>
+¿Son sustancialmente distintas o solo cambian algunas palabras?
+¿La versión técnica incluye supuestos, d e IC?
+¿La versión directiva evita todos los tecnicismos estadísticos?
+¿La versión operativa tiene instrucciones concretas con umbrales numéricos?
+¿Alguna versión sobreafirma (dice más de lo que los datos permiten)?</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TEMA 3: ERRORES ÉTICOS ===================== -->
+<section class="section section-alt" id="tema-3">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Tema 3 · Errores éticos frecuentes</span>
+      <h2>Cherry-picking, causalidad implícita y otros pecados <em>capitales</em></h2>
+      <p class="section-lead">
+        Los errores de comunicación estadística no son solo problemas técnicos — muchos tienen
+        consecuencias éticas directas: decisiones clínicas incorrectas, inversiones mal fundamentadas,
+        políticas que dañan a quienes pretenden proteger. Conocer estos errores es parte de la
+        responsabilidad profesional de cualquier analista o investigador.
+      </p>
+    </div>
+
+    <p style="margin-bottom:8px;color:var(--ink-soft);font-size:14px;">
+      <strong style="color:var(--navy);">Haz clic en cada error</strong> para ver su análisis técnico, ejemplos y la corrección recomendada.
+    </p>
+
+    <div class="errors-grid">
+      <!-- E1 -->
+      <div class="eth-error">
+        <button class="eth-error-header" onclick="toggleEthError(this)">
+          <div class="eth-error-num">E1</div>
+          <div>
+            <div class="eth-error-title">Omisión del tamaño del efecto (reportar solo el p-valor)</div>
+            <div class="eth-error-claim">El análisis reporta p &lt; .05 y concluye que hay un efecto significativo sin mencionar cuán grande es.</div>
+          </div>
+          <div class="eth-error-toggle">+</div>
+        </button>
+        <div class="eth-error-body">
+          <div class="eth-error-body-inner">
+            <div class="eth-section">
+              <div class="eth-section-label">¿Por qué es un error ético?</div>
+              <p>Con muestras grandes, prácticamente cualquier diferencia producirá p &lt; .05. Reportar solo la significancia estadística sin el tamaño del efecto da una impresión de relevancia práctica que puede no existir. El lector no puede juzgar si el efecto justifica una intervención, un cambio de política o una inversión.</p>
+            </div>
+            <div class="eth-section">
+              <div class="eth-section-label">Ejemplo en el caso BI</div>
+              <p>Reportar solo «la asociación entre CSAT y CLV fue estadísticamente significativa (p &lt; .001)» sin mencionar R² = 0.218 o β₁ = $7,470 USD priva al lector de la información necesaria para evaluar si vale la pena invertir en un programa de Customer Success.</p>
+            </div>
+            <div class="eth-fix">
+              <div class="eth-section-label">La corrección</div>
+              <p>Siempre reportar el tamaño del efecto con su IC como parte inseparable del resultado. El p-valor y el tamaño del efecto responden preguntas distintas — ambas son necesarias.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- E2 -->
+      <div class="eth-error">
+        <button class="eth-error-header" onclick="toggleEthError(this)">
+          <div class="eth-error-num">E2</div>
+          <div>
+            <div class="eth-error-title">Cherry-picking de resultados</div>
+            <div class="eth-error-claim">El analista selecciona y reporta solo los resultados estadísticamente significativos, omitiendo o minimizando los no significativos.</div>
+          </div>
+          <div class="eth-error-toggle">+</div>
+        </button>
+        <div class="eth-error-body">
+          <div class="eth-error-body-inner">
+            <div class="eth-section">
+              <div class="eth-section-label">¿Por qué es un error ético?</div>
+              <p>El cherry-picking infla artificialmente la evidencia a favor de una hipótesis. Si se realizan 20 pruebas estadísticas con α = .05, se espera que <em>una</em> sea significativa por azar aunque ningún efecto real exista. Reportar solo esa no es honestidad científica — es sesgo de confirmación institucionalizado.</p>
+            </div>
+            <div class="eth-section">
+              <div class="eth-section-label">Formas frecuentes</div>
+              <ul>
+                <li>Reportar solo las variables que resultaron significativas en un análisis exploratorio</li>
+                <li><strong>HARKing</strong> (Hypothesizing After Results are Known): cambiar la hipótesis principal después de ver los datos</li>
+                <li>Reportar un subgrupo donde el efecto fue significativo y omitir el resultado global</li>
+                <li>Elegir el período de análisis que produce el resultado más favorable</li>
+              </ul>
+            </div>
+            <div class="eth-fix">
+              <div class="eth-section-label">La corrección</div>
+              <p>Pre-registrar las hipótesis antes de recoger datos. Reportar todos los resultados relevantes, incluyendo los no significativos. Usar correcciones de Bonferroni o FDR cuando se realizan múltiples pruebas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- E3 -->
+      <div class="eth-error">
+        <button class="eth-error-header" onclick="toggleEthError(this)">
+          <div class="eth-error-num">E3</div>
+          <div>
+            <div class="eth-error-title">Causalidad implícita en diseños observacionales</div>
+            <div class="eth-error-claim">El texto usa lenguaje causal («X produce Y», «X mejora Y», «el impacto de X sobre Y») cuando el diseño del estudio solo permite inferencia asociativa.</div>
+          </div>
+          <div class="eth-error-toggle">+</div>
+        </button>
+        <div class="eth-error-body">
+          <div class="eth-error-body-inner">
+            <div class="eth-section">
+              <div class="eth-section-label">¿Por qué es un error ético?</div>
+              <p>La causalidad implícita puede llevar a intervenciones costosas o dañinas basadas en evidencia que no la sostiene. Un directivo que lee «mejorar el CSAT aumenta el CLV en $7,470» puede invertir millones sin saber que la relación podría ser inversa o debida a un tercer factor.</p>
+            </div>
+            <div class="eth-section">
+              <div class="eth-section-label">Vocabulario causal prohibido en estudios observacionales</div>
+              <ul>
+                <li><span style="color:var(--error);font-weight:600;">«X produce Y»</span> → usar «X se asocia con Y»</li>
+                <li><span style="color:var(--error);font-weight:600;">«El impacto de X sobre Y»</span> → usar «la asociación entre X e Y»</li>
+                <li><span style="color:var(--error);font-weight:600;">«Mejorar X genera Y»</span> → usar «las cuentas con mayor X tienen mayor Y»</li>
+                <li><span style="color:var(--error);font-weight:600;">«X causa Y»</span> → nunca, a menos que el diseño sea experimental</li>
+              </ul>
+            </div>
+            <div class="eth-fix">
+              <div class="eth-section-label">La corrección</div>
+              <p>Usar vocabulario asociativo: «se asocia con», «predice estadísticamente», «covaria con», «está relacionado con». Incluir siempre una oración explícita sobre el alcance causal del diseño.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- E4 -->
+      <div class="eth-error">
+        <button class="eth-error-header" onclick="toggleEthError(this)">
+          <div class="eth-error-num">E4</div>
+          <div>
+            <div class="eth-error-title">Visualización engañosa</div>
+            <div class="eth-error-claim">El gráfico manipula la percepción visual del tamaño del efecto mediante ejes truncados, escalas no lineales, ausencia de IC o selección tendenciosa del período.</div>
+          </div>
+          <div class="eth-error-toggle">+</div>
+        </button>
+        <div class="eth-error-body">
+          <div class="eth-error-body-inner">
+            <div class="eth-section">
+              <div class="eth-section-label">¿Por qué es un error ético?</div>
+              <p>Las visualizaciones explotan la tendencia del cerebro a procesar patrones visuales rápidamente. Un eje Y que empieza en 79 en lugar de 0 puede hacer que una diferencia del 2% parezca del 100%. Esto no es solo mala práctica — es engaño.</p>
+            </div>
+            <div class="eth-section">
+              <div class="eth-section-label">Ejemplos comunes</div>
+              <ul>
+                <li>Barras que empiezan en un valor distinto de 0 para exagerar diferencias</li>
+                <li>Gráficos de línea sin IC que muestran solo la estimación puntual como si fuera exacta</li>
+                <li>Seleccionar solo los trimestres donde el KPI fue favorable</li>
+                <li>Usar escalas distintas en el mismo gráfico para ejes Y primario y secundario</li>
+              </ul>
+            </div>
+            <div class="eth-fix">
+              <div class="eth-section-label">La corrección</div>
+              <p>Siempre incluir barras de error o bandas de IC. Empezar los ejes en 0 o justificar explícitamente cuándo no. Mostrar toda la serie temporal, no solo los períodos favorables. Usar el mismo tipo de escala para variables comparables.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- E5 -->
+      <div class="eth-error">
+        <button class="eth-error-header" onclick="toggleEthError(this)">
+          <div class="eth-error-num">E5</div>
+          <div>
+            <div class="eth-error-title">Generalización excesiva</div>
+            <div class="eth-error-claim">Las conclusiones se extienden más allá de la muestra estudiada sin justificación.</div>
+          </div>
+          <div class="eth-error-toggle">+</div>
+        </button>
+        <div class="eth-error-body">
+          <div class="eth-error-body-inner">
+            <div class="eth-section">
+              <div class="eth-section-label">¿Por qué es un error ético?</div>
+              <p>Un estudio con 180 cuentas B2B de StreamCloud no puede generalizarse automáticamente a todas las empresas SaaS, ni a cuentas B2C, ni a otros sectores. Un ECA con pacientes adultos hipertensos sin comorbilidades no puede generalizarse a población pediátrica o a pacientes con insuficiencia renal.</p>
+            </div>
+            <div class="eth-section">
+              <div class="eth-section-label">Señales de generalización excesiva</div>
+              <ul>
+                <li>«Este resultado demuestra que en todas las empresas SaaS el CSAT determina el CLV»</li>
+                <li>«Atenolol-X es efectivo para todos los pacientes hipertensos»</li>
+                <li>«El CSAT explica el CLV» (en lugar de «en esta muestra y período»)</li>
+              </ul>
+            </div>
+            <div class="eth-fix">
+              <div class="eth-section-label">La corrección</div>
+              <p>Describir explícitamente las características de la muestra y los límites de generalización. Usar frases como «en la muestra analizada», «en el contexto de cuentas B2B de software», «en pacientes con el perfil del estudio».</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub">3.1 Lista de verificación ética — antes de distribuir cualquier narrativa</h3>
+
+    <div class="checklist">
+      <div class="checklist-title">📋 Lista de verificación rápida</div>
+      <div class="checklist-sub">Haz clic en cada ítem para marcarlo. Aplicar antes de enviar el reporte.</div>
+      <ul class="checklist-list" id="ethicsChecklist">
+        <li onclick="toggleCheck(this)"><span class="checklist-checkbox"></span><span>¿Reporto el <strong>tamaño del efecto con su IC</strong>, no solo el p-valor?</span></li>
+        <li onclick="toggleCheck(this)"><span class="checklist-checkbox"></span><span>¿Hago explícitas las <strong>hipótesis pre-especificadas</strong> y los resultados que no las apoyan?</span></li>
+        <li onclick="toggleCheck(this)"><span class="checklist-checkbox"></span><span>¿Uso vocabulario <strong>asociativo</strong> en diseños observacionales (no "causa", "produce", "impacta")?</span></li>
+        <li onclick="toggleCheck(this)"><span class="checklist-checkbox"></span><span>¿Mis visualizaciones tienen <strong>ejes desde 0</strong> y muestran <strong>bandas de IC</strong>?</span></li>
+        <li onclick="toggleCheck(this)"><span class="checklist-checkbox"></span><span>¿Describo las <strong>características y límites de mi muestra</strong> y evito generalizar más allá?</span></li>
+        <li onclick="toggleCheck(this)"><span class="checklist-checkbox"></span><span>¿Incluyo una <strong>limitación honesta</strong> y un próximo paso si aplica?</span></li>
+        <li onclick="toggleCheck(this)"><span class="checklist-checkbox"></span><span>¿La recomendación de acción está <strong>justificada por la evidencia</strong> y no sobreafirma?</span></li>
+      </ul>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-tag">✏ Ejercicio 3.1 · Auditoría ética de un reporte ejecutivo</div>
+      <h3>Identifica los errores en este memo enviado al consejo de StreamCloud</h3>
+      <div class="exercise-quote">
+        «Nuestro análisis demuestra que la satisfacción del cliente <strong>causa directamente</strong> el incremento en el valor de vida de las cuentas: cada punto adicional de CSAT <strong>produce</strong> $7,470 USD más de CLV (p &lt; .001). Este hallazgo aplica a <strong>todas las empresas de tecnología</strong> y respalda inequívocamente la inversión propuesta. Aunque algunos modelos secundarios no resultaron significativos, el resultado principal es robusto y suficiente para tomar decisión. El gráfico anexo, con eje Y desde $50K, muestra el dramático contraste entre cuentas satisfechas e insatisfechas.»
+      </div>
+      <ol>
+        <li>Identifique cada error ético presente (use los códigos <strong>E1–E5</strong> del Tema 3). El texto contiene al menos cuatro.</li>
+        <li>Reescriba el párrafo eliminando todos los errores y manteniendo la información útil para el consejo.</li>
+        <li>¿Qué consecuencias concretas podría tener este texto si el consejo lo usa como base para aprobar una inversión de $5M USD?</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TEMA 4: IA PARA STORYTELLING ===================== -->
+<section class="section" id="tema-4">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Tema 4 · IA para storytelling</span>
+      <h2>Capacidades reales, cinco <em>límites críticos</em> y flujo supervisado</h2>
+      <p class="section-lead">
+        A lo largo del curso hemos usado la IA como copiloto estadístico: para verificar
+        interpretaciones, detectar errores y generar borradores. En esta sesión la aplicamos
+        específicamente al storytelling — el territorio donde sus capacidades son mayores y también
+        donde sus riesgos son más altos, porque los errores éticos del Tema 3 se <strong>escalan</strong>
+        con la velocidad de la generación automática de texto.
+      </p>
+    </div>
+
+    <h3 class="sub">4.1 Lo que la IA hace bien en storytelling estadístico</h3>
+
+    <div class="capability-card">
+      <div class="cap-num">C1</div>
+      <div>
+        <div class="cap-title">Adaptación de registro y vocabulario</div>
+        <p class="cap-detail">Dado el mismo resultado estadístico, generar versiones para audiencia técnica, directiva y operativa ajustando el vocabulario, el nivel de detalle y el énfasis.</p>
+      </div>
+    </div>
+    <div class="capability-card">
+      <div class="cap-num">C2</div>
+      <div>
+        <div class="cap-title">Aplicación de la estructura SCR</div>
+        <p class="cap-detail">Organizar la narrativa siguiendo Situación-Complicación-Resolución cuando se le indica explícitamente en el prompt.</p>
+      </div>
+    </div>
+    <div class="capability-card">
+      <div class="cap-num">C3</div>
+      <div>
+        <div class="cap-title">Traducción de estadísticos a lenguaje natural</div>
+        <p class="cap-detail">Convertir IC, d de Cohen, R² y potencia en frases comprensibles para audiencias no técnicas, cuando el contexto se provee correctamente.</p>
+      </div>
+    </div>
+    <div class="capability-card">
+      <div class="cap-num">C4</div>
+      <div>
+        <div class="cap-title">Generación de borradores rápidos</div>
+        <p class="cap-detail">Producir un primer borrador de narrativa en segundos que el analista puede revisar y refinar, acelerando el proceso de redacción.</p>
+      </div>
+    </div>
+    <div class="capability-card">
+      <div class="cap-num">C5</div>
+      <div>
+        <div class="cap-title">Detección de inconsistencias internas</div>
+        <p class="cap-detail">Identificar cuando una narrativa afirma causalidad pero el diseño descrito es observacional, o cuando omite el IC del efecto principal.</p>
+      </div>
+    </div>
+
+    <h3 class="sub">4.2 Los cinco límites críticos de la IA en storytelling</h3>
+
+    <div class="limit-card">
+      <div class="lim-num">F1</div>
+      <div>
+        <div class="lim-title">La IA no sabe cuándo el hallazgo es sustantivamente relevante</div>
+        <p class="lim-detail">La IA puede calcular y describir un efecto d = 0.15 como «pequeño» según las convenciones de Cohen, pero no puede determinar si ese efecto de 1.65 mmHg en PAS es clínicamente relevante para un paciente específico. Eso requiere criterio clínico que solo el dominio-experto puede proveer.</p>
+        <div class="lim-consequence"><strong>Consecuencia práctica:</strong> nunca delegue en la IA la decisión de si un efecto «merece» comunicarse como importante. Esa es una decisión de dominio, no estadística.</div>
+      </div>
+    </div>
+    <div class="limit-card">
+      <div class="lim-num">F2</div>
+      <div>
+        <div class="lim-title">La IA tiende a sobreafirmar causalidad</div>
+        <p class="lim-detail">Los modelos de lenguaje fueron entrenados con textos que frecuentemente confunden asociación y causalidad. Sin instrucciones explícitas en el prompt, la IA usará frases como «el CSAT impacta el CLV» o «mejorar X produce Y» aunque el diseño sea observacional.</p>
+        <div class="lim-consequence"><strong>Consecuencia práctica:</strong> siempre incluya en el prompt la especificación del diseño y la instrucción explícita de usar vocabulario asociativo. Revise el output buscando verbos causales (<em>produce, genera, causa, impacta, determina</em>) y reemplácelos.</div>
+      </div>
+    </div>
+    <div class="limit-card">
+      <div class="lim-num">F3</div>
+      <div>
+        <div class="lim-title">La IA puede inventar estadísticos o interpretarlos incorrectamente</div>
+        <p class="lim-detail">Si el prompt no incluye todos los valores necesarios, la IA puede «completar» con números plausibles pero incorrectos. También puede cometer los errores de interpretación del p-valor y la potencia que estudiamos en las Sesiones 1 y 2.</p>
+        <div class="lim-consequence"><strong>Consecuencia práctica:</strong> siempre proporcione todos los valores estadísticos relevantes en el prompt. Nunca pida a la IA que «calcule» o «estime» estadísticos que usted no le haya dado. Verifique que todos los números en el output coinciden con sus datos.</div>
+      </div>
+    </div>
+    <div class="limit-card">
+      <div class="lim-num">F4</div>
+      <div>
+        <div class="lim-title">La IA no conoce el contexto organizacional ni las implicaciones éticas locales</div>
+        <p class="lim-detail">La narrativa generada por IA puede ser técnicamente correcta pero organizacionalmente inapropiada. No sabe si la empresa está en proceso de adquisición, si hay sensibilidades políticas alrededor del programa de Customer Success, o si el consejo tiene restricciones de confidencialidad.</p>
+        <div class="lim-consequence"><strong>Consecuencia práctica:</strong> el analista siempre debe revisar el output con el filtro del contexto organizacional antes de compartirlo. La IA produce el borrador; el profesional toma la responsabilidad editorial.</div>
+      </div>
+    </div>
+    <div class="limit-card">
+      <div class="lim-num">F5</div>
+      <div>
+        <div class="lim-title">La IA escala los errores éticos</div>
+        <p class="lim-detail">Un prompt mal formulado que produce una narrativa con cherry-picking o causalidad implícita puede distribuirse masivamente antes de que nadie lo detecte. La velocidad de la IA <strong>amplifica</strong> tanto las buenas prácticas como las malas.</p>
+        <div class="lim-consequence"><strong>Consecuencia práctica:</strong> implemente un proceso de revisión obligatoria antes de distribuir cualquier narrativa generada por IA. La lista de verificación ética del Tema 3 debe aplicarse a cada output antes de su uso.</div>
+      </div>
+    </div>
+
+    <h3 class="sub">4.3 El flujo de trabajo correcto: IA como redactor supervisado</h3>
+
+    <div class="def-card">
+      <div class="def-card-label">El proceso de tres pasos</div>
+      <h4>La IA es más valiosa en storytelling cuando se usa como primera capa, no como capa final</h4>
+      <p style="margin-top:14px;"><strong>Paso 1 · Prompt estructurado:</strong> el analista provee todos los estadísticos, especifica el diseño, define la audiencia, establece restricciones de vocabulario y solicita honestidad sobre limitaciones.</p>
+      <p style="margin-top:10px;"><strong>Paso 2 · Generación del borrador:</strong> la IA produce una narrativa que incorpora los elementos del prompt.</p>
+      <p style="margin-top:10px;"><strong>Paso 3 · Revisión con rúbrica:</strong> el analista evalúa el borrador con la lista de verificación ética y la rúbrica de storytelling. Corrige, refina y asume la responsabilidad editorial.</p>
+      <div class="formula" style="margin-top:18px;">
+        <strong>El output final es del analista, no de la IA.</strong><br>
+        La firma va del profesional que verifica, no del modelo que genera.
+      </div>
+    </div>
+
+    <h3 class="sub">4.4 Prompts efectivos vs. prompts que generan errores</h3>
+
+    <div class="prompt-comp">
+      <div class="prompt-side bad">
+        <span class="prompt-side-tag">✗ Genera errores</span>
+        <p class="prompt-side-text">«Redacta un informe ejecutivo sobre el análisis de CSAT y CLV que <strong>muestre que debemos invertir</strong> en Customer Success»</p>
+      </div>
+      <div class="prompt-side good">
+        <span class="prompt-side-tag">✓ Narrativa rigurosa</span>
+        <p class="prompt-side-text">«Redacta un informe para el consejo con los siguientes resultados [datos completos], diseño observacional (no causal), en máx. 120 palabras, sin tecnicismos, con el rango del IC en USD y una advertencia honesta sobre el alcance causal»</p>
+      </div>
+    </div>
+
+    <div class="prompt-comp">
+      <div class="prompt-side bad">
+        <span class="prompt-side-tag">✗ Sobreafirma causalidad</span>
+        <p class="prompt-side-text">«Explica por qué el CSAT <strong>causa</strong> el CLV según el análisis»</p>
+      </div>
+      <div class="prompt-side good">
+        <span class="prompt-side-tag">✓ Asociación explícita</span>
+        <p class="prompt-side-text">«Describe la asociación estadística entre CSAT y CLV usando vocabulario asociativo (no causal). Especifica que el diseño es observacional y no permite inferencia causal»</p>
+      </div>
+    </div>
+
+    <div class="prompt-comp">
+      <div class="prompt-side bad">
+        <span class="prompt-side-tag">✗ Promueve sesgo</span>
+        <p class="prompt-side-text">«Resume los resultados del estudio de manera <strong>atractiva</strong>»</p>
+      </div>
+      <div class="prompt-side good">
+        <span class="prompt-side-tag">✓ Jerarquía explícita</span>
+        <p class="prompt-side-text">«Resume siguiendo esta jerarquía: (1) hallazgo principal en una oración con el efecto en USD, (2) rango de confianza, (3) una limitación honesta, (4) recomendación de acción»</p>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-tag">✏ Ejercicio 4.1 · Evaluación rúbrica del output de IA — Bloque copiloto</div>
+      <h3>Aplica el flujo supervisado paso a paso</h3>
+      <ol>
+        <li><strong>Paso 1:</strong> Use el Prompt Copiloto 4.1 (abajo) para generar una narrativa para el consejo directivo con Claude o ChatGPT.</li>
+        <li><strong>Paso 2:</strong> Evalúe el output con la lista de verificación ética del Tema 3 y la rúbrica del Tema 5.</li>
+        <li><strong>Paso 3:</strong> Para cada criterio no cumplido, formule un prompt de corrección y vuelva a enviar. Documente el proceso (prompt → output → evaluación → corrección → output final).</li>
+      </ol>
+    </div>
+
+    <div class="prompt-card">
+      <span class="prompt-tag">Prompt Copiloto 4.1 · Storytelling para consejo con supervisión ética</span>
+<pre>Actúa como un comunicador de datos senior con experiencia en presentar
+resultados estadísticos a consejos directivos de empresas de tecnología.
+
+Tienes los siguientes resultados del caso StreamCloud Analytics:
+
+  Diseño: observacional transversal (NO experimental — NO causal)
+  n = 180 cuentas B2B activas
+  Variable independiente: CSAT (1-10)
+  Variable dependiente: CLV en USD
+  β₁ = $7,470 USD por punto de CSAT
+  IC 95% = [$5,379, $9,561]
+  R² = 0.218 (el CSAT explica el 21.8% de la varianza en CLV)
+  F(1, 178) = 49.66, p < .001
+  42 cuentas (23%) tienen CSAT < 7 (zona de riesgo)
+  CLV promedio cuentas CSAT<7: ~$60K | CSAT≥8: ~$95K
+
+Redacta un memo ejecutivo de máximo 180 palabras para el consejo con:
+1. Hallazgo central en la primera oración (sin tecnicismos)
+2. Cuantificación del impacto en USD con el rango de confianza
+3. La exposición actual del portafolio (cuentas en riesgo y valor)
+4. Una advertencia honesta de una oración sobre el alcance causal
+5. Recomendación de acción específica con horizonte temporal
+
+<strong>Restricciones obligatorias:</strong>
+- NUNCA usar: p-valor, R², f², β, regresión, IC, significancia
+- NUNCA afirmar que el CSAT 'causa' o 'produce' el CLV
+- SIEMPRE incluir el rango [$5,379, $9,561] como 'entre X y Y'
+- La recomendación debe incluir el paso del piloto controlado</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TEMA 5: PROYECTO INTEGRADOR ===================== -->
+<section class="section section-alt" id="tema-5">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Tema 5 · Proyecto integrador</span>
+      <h2>El <em>pipeline</em> completo del dato al relato</h2>
+      <p class="section-lead">
+        Este bloque integra todo lo aprendido en las tres sesiones del curso. El proyecto integrador
+        es el entregable final que sintetiza el pipeline estadístico completo: desde la comprensión
+        rigurosa de los datos hasta la narrativa honesta y accionable para una audiencia específica.
+      </p>
+    </div>
+
+    <h3 class="sub">5.1 El pipeline completo · 9 pasos</h3>
+    <p style="margin-bottom:8px;color:var(--ink-soft);font-size:14px;">
+      <strong style="color:var(--navy);">Haz clic en cada paso</strong> para marcarlo como completado.
+    </p>
+
+    <div class="pipeline" id="pipeline">
+      <div class="pipeline-row">
+        <div class="pipeline-num">1</div>
+        <div class="pipeline-content" onclick="togglePipelineStep(this)">
+          <div class="pipeline-stage">Comprensión del diseño</div>
+          <div class="pipeline-output">Identificar el tipo de diseño (experimental/observacional) y sus implicaciones para la inferencia causal.</div>
+        </div>
+      </div>
+      <div class="pipeline-row">
+        <div class="pipeline-num">2</div>
+        <div class="pipeline-content" onclick="togglePipelineStep(this)">
+          <div class="pipeline-stage">Interpretación del p-valor</div>
+          <div class="pipeline-output">¿Qué tan compatibles son los datos con H₀? Evitando las cinco falacias de la Sesión 1.</div>
+        </div>
+      </div>
+      <div class="pipeline-row">
+        <div class="pipeline-num">3</div>
+        <div class="pipeline-content" onclick="togglePipelineStep(this)">
+          <div class="pipeline-stage">Tamaño del efecto + IC</div>
+          <div class="pipeline-output">¿Cuán grande es el efecto? ¿Con qué precisión? En unidades del dominio real (mmHg, USD).</div>
+        </div>
+      </div>
+      <div class="pipeline-row">
+        <div class="pipeline-num">4</div>
+        <div class="pipeline-content" onclick="togglePipelineStep(this)">
+          <div class="pipeline-stage">Potencia y n</div>
+          <div class="pipeline-output">¿Tenía el estudio capacidad suficiente? ¿Cuál era el efecto mínimo detectable?</div>
+        </div>
+      </div>
+      <div class="pipeline-row">
+        <div class="pipeline-num">5</div>
+        <div class="pipeline-content" onclick="togglePipelineStep(this)">
+          <div class="pipeline-stage">Juicio de relevancia práctica</div>
+          <div class="pipeline-output">¿El efecto importa en el mundo real? Distinción significancia estadística vs. práctica.</div>
+        </div>
+      </div>
+      <div class="pipeline-row">
+        <div class="pipeline-num">6</div>
+        <div class="pipeline-content" onclick="togglePipelineStep(this)">
+          <div class="pipeline-stage">Redacción APA</div>
+          <div class="pipeline-output">Resultado formal completo listo para reportar en audiencia técnica.</div>
+        </div>
+      </div>
+      <div class="pipeline-row">
+        <div class="pipeline-num">7</div>
+        <div class="pipeline-content" onclick="togglePipelineStep(this)">
+          <div class="pipeline-stage">Storytelling por audiencia</div>
+          <div class="pipeline-output">Tres versiones de la narrativa: técnica, directiva, operativa.</div>
+        </div>
+      </div>
+      <div class="pipeline-row">
+        <div class="pipeline-num">8</div>
+        <div class="pipeline-content" onclick="togglePipelineStep(this)">
+          <div class="pipeline-stage">Revisión ética</div>
+          <div class="pipeline-output">Verificación con la lista de control de los cinco errores éticos.</div>
+        </div>
+      </div>
+      <div class="pipeline-row">
+        <div class="pipeline-num">9</div>
+        <div class="pipeline-content" onclick="togglePipelineStep(this)">
+          <div class="pipeline-stage">Supervisión del output de IA</div>
+          <div class="pipeline-output">Generación, evaluación y corrección del borrador de narrativa con IA.</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub">5.2 Redacción APA lista para reportar</h3>
+    <p>Antes de construir el storytelling, el analista necesita dominar la redacción técnica precisa.
+    Las siguientes plantillas APA están validadas con los datos reales de los casos del curso.</p>
+
+    <div class="apa-tpl">
+      <div class="apa-tpl-head">
+        <div class="apa-tpl-title">Plantilla APA · Caso 1 (ECA, t-test)</div>
+        <span class="apa-tpl-tag">Diseño experimental — causal</span>
+      </div>
+      <p class="apa-tpl-text" id="apaECA">«Se realizó una prueba t de Student para muestras independientes para comparar el cambio en presión arterial sistólica (PAS, mmHg) entre el grupo Atenolol-X (n = 80, M = −11.69, DE = 10.40) y el grupo placebo (n = 80, M = −3.48, DE = 11.66). Previamente se verificó la normalidad de la distribución mediante la prueba de Shapiro-Wilk (grupo tratamiento: W = 0.988, p = .687; placebo: W = 0.991, p = .842) y la homogeneidad de varianzas mediante la prueba de Levene (F = 1.12, p = .293). El resultado de la prueba fue estadísticamente significativo, <strong>t(158) = −4.70, p &lt; .001</strong>. El tamaño del efecto fue mediano-grande, <strong>d de Cohen = −0.74, IC 95% [−1.06, −0.42]</strong>. La diferencia de medias entre grupos fue de −8.21 mmHg, IC 95% [−11.66, −4.76]. La potencia post-hoc calculada con el efecto observado fue de 0.997. Estos resultados indican que los participantes en el grupo Atenolol-X experimentaron reducciones significativamente mayores en PAS en comparación con el grupo placebo, con un efecto de magnitud clínicamente relevante.»</p>
+      <button class="apa-copy" onclick="copyApa('apaECA', this)">📋 Copiar plantilla</button>
+    </div>
+
+    <div class="apa-tpl">
+      <div class="apa-tpl-head">
+        <div class="apa-tpl-title">Plantilla APA · Caso 2 (BI, regresión lineal)</div>
+        <span class="apa-tpl-tag">Diseño observacional — asociativo</span>
+      </div>
+      <p class="apa-tpl-text" id="apaBI">«Se ajustó un modelo de regresión lineal simple para examinar la asociación entre la satisfacción del cliente (CSAT, escala 1–10) y el Customer Lifetime Value (CLV, USD) en una muestra de 180 cuentas empresariales B2B. Se verificaron los supuestos de normalidad de residuos (Shapiro-Wilk: W = 0.989, p = .200), homocedasticidad (Breusch-Pagan: LM = 0.021, p = .884) e independencia de residuos (Durbin-Watson = 1.79). El modelo resultó estadísticamente significativo, <strong>F(1, 178) = 49.66, p &lt; .001</strong>, explicando el 21.8% de la varianza en CLV (<strong>R² = 0.218</strong>, R² ajustado = 0.214). El coeficiente de regresión no estandarizado fue <strong>β₁ = $7,470 USD (EE = $1,060, IC 95% [$5,379, $9,561], t = 7.05, p &lt; .001)</strong>, indicando que cada punto adicional en CSAT se asocia con $7,470 USD de CLV adicional, controlando por la variabilidad inherente de la muestra. El tamaño del efecto fue f² de Cohen = 0.279 (mediano). <strong>Dado el carácter observacional y transversal del diseño, estos resultados deben interpretarse como asociativos y no causales.</strong>»</p>
+      <button class="apa-copy" onclick="copyApa('apaBI', this)">📋 Copiar plantilla</button>
+    </div>
+
+    <h3 class="sub">5.3 El proyecto integrador · instrucciones completas</h3>
+
+    <div class="exercise">
+      <div class="exercise-tag">⭐ Proyecto integrador del curso · entregable final</div>
+      <h3>Pipeline completo en un documento de máximo 2 páginas</h3>
+      <p>Elija uno de los dos casos (ECA o BI) y construya el pipeline completo. El entregable debe contener los siguientes <strong>cinco elementos</strong>:</p>
+      <ol>
+        <li><strong>Redacción APA completa</strong> (Paso 6 del pipeline): párrafo técnico con todos los estadísticos principales, verificación de supuestos y calificación del tamaño del efecto. Use las plantillas del apartado 5.2 como referencia, adaptándolas si su caso requiere.</li>
+        <li><strong>Narrativa para audiencia directiva</strong> (Paso 7a): máximo 120 palabras, sin tecnicismos, con el impacto en unidades reales (mmHg o USD), el rango de confianza, el caveat causal si aplica, y una recomendación de acción.</li>
+        <li><strong>Narrativa para audiencia operativa</strong> (Paso 7b): máximo 100 palabras, con instrucciones concretas, métricas de seguimiento y plazos.</li>
+        <li><strong>Reflexión metodológica</strong> (Paso 8): 3-5 oraciones sobre: (a) el alcance causal del diseño y qué diseño alternativo permitiría inferencia causal, y (b) una limitación genuina del análisis que el lector debería conocer.</li>
+        <li><strong>Proceso de copiloto IA</strong> (Paso 9): documente el prompt que usó para generar uno de los textos anteriores con IA, el output recibido, los criterios de la rúbrica que no se cumplieron y las correcciones aplicadas.</li>
+      </ol>
+    </div>
+
+    <h3 class="sub">5.4 Rúbrica de evaluación del proyecto integrador</h3>
+    <p style="margin-bottom:8px;color:var(--ink-soft);font-size:14px;">
+      <strong style="color:var(--navy);">Haz clic en una celda</strong> de cada fila para autoevaluar tu proyecto. La calificación total se calcula automáticamente.
+    </p>
+
+    <div class="rubric-wrap">
+      <table class="rubric-table" id="rubric">
+        <thead>
+          <tr>
+            <th class="criterion-h">Criterio</th>
+            <th class="lvl-1">Insuficiente (0–5)</th>
+            <th class="lvl-2">En desarrollo (6–7)</th>
+            <th class="lvl-3">Logrado (8–9)</th>
+            <th class="lvl-4">Destacado (10)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-criterion="0">
+            <td class="crit-label">Precisión estadística</td>
+            <td class="rubric-cell" data-score="3" onclick="rubricSelect(this)">Errores en p-valor, d o IC. Omite estadísticos principales.</td>
+            <td class="rubric-cell" data-score="6.5" onclick="rubricSelect(this)">Interpreta correctamente pero omite IC o potencia.</td>
+            <td class="rubric-cell" data-score="8.5" onclick="rubricSelect(this)">Todos los indicadores correctos con redacción APA completa.</td>
+            <td class="rubric-cell" data-score="10" onclick="rubricSelect(this)">Integra los cuatro indicadores y discute limitaciones metodológicas.</td>
+          </tr>
+          <tr data-criterion="1">
+            <td class="crit-label">Distinción significancia estadística / práctica</td>
+            <td class="rubric-cell" data-score="3" onclick="rubricSelect(this)">Confunde o ignora la distinción.</td>
+            <td class="rubric-cell" data-score="6.5" onclick="rubricSelect(this)">La menciona sin argumentarla con datos del caso.</td>
+            <td class="rubric-cell" data-score="8.5" onclick="rubricSelect(this)">Argumenta la distinción con d, R² y unidades reales.</td>
+            <td class="rubric-cell" data-score="10" onclick="rubricSelect(this)">Cuantifica el impacto práctico y lo conecta con el EMCR del dominio.</td>
+          </tr>
+          <tr data-criterion="2">
+            <td class="crit-label">Adaptación a la audiencia</td>
+            <td class="rubric-cell" data-score="3" onclick="rubricSelect(this)">Las versiones son idénticas o indistinguibles.</td>
+            <td class="rubric-cell" data-score="6.5" onclick="rubricSelect(this)">Diferente vocabulario pero misma estructura e énfasis.</td>
+            <td class="rubric-cell" data-score="8.5" onclick="rubricSelect(this)">Cada versión responde la pregunta real de su audiencia.</td>
+            <td class="rubric-cell" data-score="10" onclick="rubricSelect(this)">Cada versión tiene jerarquía distinta y call-to-action específico.</td>
+          </tr>
+          <tr data-criterion="3">
+            <td class="crit-label">Honestidad metodológica</td>
+            <td class="rubric-cell" data-score="3" onclick="rubricSelect(this)">Afirma causalidad en diseño observacional o silencia limitaciones.</td>
+            <td class="rubric-cell" data-score="6.5" onclick="rubricSelect(this)">Menciona limitaciones sin contextualizarlas.</td>
+            <td class="rubric-cell" data-score="8.5" onclick="rubricSelect(this)">Caveat causal apropiado y limitación genuina identificada.</td>
+            <td class="rubric-cell" data-score="10" onclick="rubricSelect(this)">Propone un diseño alternativo que justificaría inferencia causal.</td>
+          </tr>
+          <tr data-criterion="4">
+            <td class="crit-label">Uso supervisado de IA</td>
+            <td class="rubric-cell" data-score="3" onclick="rubricSelect(this)">No usó IA o usó el output sin revisión crítica.</td>
+            <td class="rubric-cell" data-score="6.5" onclick="rubricSelect(this)">Identificó un error pero sin argumentación técnica.</td>
+            <td class="rubric-cell" data-score="8.5" onclick="rubricSelect(this)">Documentó prompt → evaluación → corrección con argumentos.</td>
+            <td class="rubric-cell" data-score="10" onclick="rubricSelect(this)">Documenta iteración completa y reflexiona sobre el proceso.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="rubric-score">
+        <div>
+          <div class="rubric-score-label">Calificación total · autoevaluación</div>
+          <div class="rubric-score-value" id="rubricTotal">— / 10</div>
+          <div class="rubric-score-classification" id="rubricClassification">Selecciona una celda en cada fila</div>
+        </div>
+        <button class="rubric-reset" onclick="resetRubric()">↻ Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-tag">✏ Ejercicio 5.1 · Pipeline completo en vivo — cierre integrador</div>
+      <h3>Pipeline en sesión plenaria · 40 minutos</h3>
+      <p>Este ejercicio final completa el pipeline del curso en sesión plenaria. Siga los pasos en orden:</p>
+      <ol>
+        <li><strong>(5 min)</strong> Elija su caso y su audiencia directiva. Redacte en papel el titular (Nivel 1 de la pirámide) — máximo 15 palabras.</li>
+        <li><strong>(10 min)</strong> Expanda al Nivel 2 añadiendo el IC en unidades reales y la advertencia sobre causalidad o incertidumbre.</li>
+        <li><strong>(10 min)</strong> Use el Prompt Copiloto 5.1 para generar la narrativa operativa con IA.</li>
+        <li><strong>(10 min)</strong> Evalúe el output con la rúbrica del apartado 5.4. Identifique los criterios no cumplidos.</li>
+        <li><strong>(5 min)</strong> Formule un prompt de corrección para el criterio más crítico y aplíquelo.</li>
+      </ol>
+      <p style="margin-top:18px;"><strong>Reflexión final plenaria:</strong> Un voluntario comparte su pipeline completo. El grupo evalúa colectivamente usando la rúbrica. Discusión: <em>¿en qué punto del pipeline es más probable que la IA introduzca un error ético? ¿En qué punto es más valiosa?</em></p>
+    </div>
+
+    <div class="prompt-card">
+      <span class="prompt-tag">Prompt Copiloto 5.1 · Pipeline completo: del estadístico al storytelling operativo</span>
+<pre>Actúa como un estadístico aplicado y comunicador de datos. Completa el
+pipeline completo para el siguiente resultado estadístico:
+
+[Pega aquí los resultados de tu caso: ECA o BI]
+
+Genera en este orden:
+
+<strong>PASO 1 — REDACCIÓN APA</strong>
+Párrafo técnico completo con: estadísticos principales, verificación de
+supuestos, tamaño del efecto con IC, potencia post-hoc y alcance causal.
+
+<strong>PASO 2 — NARRATIVA DIRECTIVA (máx. 120 palabras)</strong>
+Sin tecnicismos. Efecto en unidades reales con IC. Caveat causal.
+Recomendación de acción con horizonte temporal.
+
+<strong>PASO 3 — NARRATIVA OPERATIVA (máx. 100 palabras)</strong>
+Instrucciones concretas, métricas de seguimiento, plazos y responsables.
+Sin estadísticos. Sin mencionar p-valor ni tamaño del efecto.
+
+<strong>PASO 4 — REFLEXIÓN METODOLÓGICA (3 oraciones)</strong>
+Alcance causal del diseño. Limitación principal. Diseño alternativo
+que permitiría inferencia causal.
+
+<strong>Restricciones globales:</strong>
+- Vocabulario causal prohibido en estudios observacionales
+- IC siempre expresado como rango en unidades reales
+- Nunca afirmar más de lo que el diseño justifica
+- La narrativa operativa sin ningún tecnicismo estadístico
+
+<strong>Al recibir el output, evalúe con la rúbrica completa del apartado 5.4:</strong>
+¿El APA incluye todos los estadísticos requeridos?
+¿La narrativa directiva evita tecnicismos y tiene recomendación?
+¿La narrativa operativa tiene instrucciones concretas sin estadísticos?
+¿La reflexión metodológica es honesta y propone un diseño alternativo?
+¿Algún paso sobreafirma causalidad o silencia incertidumbre?</pre>
+    </div>
+
+    <div class="triad">
+      <div class="triad-label">El mensaje central de las tres sesiones</div>
+      <h3>La triada inseparable del análisis estadístico riguroso</h3>
+      <div class="triad-formula">p-valor <span class="plus">+</span> tamaño del efecto <span class="plus">+</span> narrativa honesta</div>
+      <p>El p-valor responde si el efecto es distinguible del azar. El tamaño del efecto responde
+      cuán grande es. La narrativa honesta responde qué hacemos con eso. <strong>Los tres son necesarios. Ninguno es suficiente por sí solo.</strong>
+      Un análisis que reporta solo el p-valor es incompleto. Uno que comunica solo el efecto sin el IC es impreciso. Y uno que
+      no conecta con la decisión de la audiencia es inútil — por más riguroso que sea estadísticamente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GLOSARIO + COMPLETION + FOOTER ===================== -->
+<section class="section" id="glosario">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Cierre · Glosario de la Sesión 3</span>
+      <h2>Términos clave del <em>storytelling estadístico</em></h2>
+      <p class="section-lead">
+        Once términos que cierran el vocabulario común del curso. Haz clic en cada uno para revelar
+        su definición de trabajo.
+      </p>
+    </div>
+
+    <div class="glossary" id="glossary"></div>
+
+    <div class="completion">
+      <div class="completion-medal">★</div>
+      <h3>Has completado las tres sesiones del curso</h3>
+      <p>
+        Indicadores fundamentales para la toma de decisiones estadísticas con IA — un programa del
+        Instituto en Educación y Formación Profesional Integral. Ahora dominas el pipeline completo:
+        desde el p-valor y el tamaño del efecto, pasando por la potencia y los IC, hasta la
+        causalidad y el storytelling supervisado por IA. Es momento de entregar el proyecto integrador.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD/wAARCAE0ATQDACIAAREBAhEB/9sAQwAIBgYHBgUIBwcHCQkICgwUDQwLCwwZEhMPFB0aHx4dGhwcICQuJyAiLCMcHCg3KSwwMTQ0NB8nOT04MjwuMzQy/9sAQwEJCQkMCwwYDQ0YMiEcITIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIy/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMAAAERAhEAPwD5/ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAr3/APZl/wCZp/7dP/a1eAV7/wDsy/8AM0/9un/tagD6AooooA+AKKKKACiiigAooooAKKKKACiiigAooooAWkpQCeAKsx2Ur4JG0e9VGMpOyQm0tWVaWtNLCNeWJY/kKsLFGn3UA9x1rpjg6j30MpV4rbUxxE7dEY/QU8Wkx/5Zt+NbGKK3WBXVmbxHZGT9jn/55/qKT7HOP+WZ/OtfIHcD60ZB6EfnT+ow7i+sS7GKbeZesbflTCpB5BrewKaVVhhhkehGamWB7MpYjujCorXe0hf+HH+7VaTTj/yzfPsa554SpHoaRrRZRpO9SyQyRH5lIqKsGmnZmoUUUVIBRRRQAUUUUAFFFFABRRRQAV7/APsy/wDM0/8Abp/7WrwCvf8A9mX/AJmn/t0/9rUAfQFFFFAHwBRRRQAUUUUAFFFFABRRRQAtFFSRQvM2FH400r6ICPHPFW4LF3+Z/lHp3q3BapCASNzep/pViu+jg76zOade2kSOKCOIYVefU81JRRXfGEY6RRzSk5bhRRRVEhRRRQB2fhb4gN4Y0prAaBpd8DIZPNuY/nOccE85AxxW2fixps/F54D0SYHrtVQf1Q15jRWUqMZO7/M0VRpWPTR4q+GeocX/AIKnsmPVrOXOPpgr/KnDw18Mdc50vxXdaVK3Aivk+UH6kD/0I15hRU+xa+GTX4j9p3R6FqXwc8R20H2rS5bPWLbqr2ko3EeuDwfwJrhr2wvNNuWtr61mtp14Mc0ZVvyIqXTNZ1PRZ/P0y/uLR/WGQqD9QOCPYg13tj8W5b62Ww8YaNaa3Z9DJsCyr7jsT9MH3ovVjvr+AWg/I8zKhgQ2MHqCKqzWKNkxnaf0P+FevS/D/wANeMIXuvAusKlyAXbS71iHXvhSeQO2TuHuK871bRtS0K+ay1Szltbhf4ZFxkeoPQj3BIpNU6ys/wDgjXPDVHKyQvEcOMUyt1kV1KsMg9QazriyMeWj5X07iuKthJQ1jqjop1lLRlKiiiuM2CiiigAooooAKKKKACvf/wBmX/maf+3T/wBrV4BXv/7Mv/M0/wDbp/7WoA+gKKKKAPgCiiigAooooAKKKKAFooqa3tzO3HCjqapJydkJuwtvbtO3oo6mtSONY02qMD+dKiKihVAAFOr1sPh1TV3ucdSrzOy2CiiiukxCiiigQUUUUAFFFFABRRRQAUUUUAFFFFAEkM0tvMk0ErxSxkMjoxVlI6EEcg/SvSNH+Jltq1guiePLJdTseiXgX9/CcY3EjBOPUYPrmvM6KznSjPdfMuM2jvPFvw3l0qx/tzw/dDV9AcblniwzxD/bA6gdCQBjuBXB10nhDxtq3g6+Mtk/m2sh/f2khJjlHfjscdCPxyOK67xB4P0rxfpEnirwQmGXm+0kAB4m6kqo6dzgcEdPSs1OVN2qaro/8y3FSV47nkN1Z7wXjHzenrWcQQcHqK3cdjwaqXdqJBvQfOOoHf8A+vWGIwya54fcaUqv2ZGXRRRXmnUFFFFABRRRQAV7/wDsy/8AM0/9un/tavAK9/8A2Zf+Zp/7dP8A2tQB9AUUUUAfAFFFFABRRRQAUUUUASRRtLIEXvWxFGsSBB0Hf196is4PKjyR8zcn6VYr1MJQ5Vzvc5K1S75UFFFFdpzBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFa/hzxHqPhbWI9S02YpIvDoclJVzyrDuD+YPI5rIopSipKz2KTs7nqnizw/p3jTQn8aeFYtsy5Op6coBaNsZLgDqe5xwRz1BFeV9a6Hwb4tvPB2vR6ha5eFsJc2+cCWPPI+o6g9j7Eiug+I3hWzt0tvFfh7Emhap84CjAgkOSVx2BIOB2II9Kwg3TlyPZ7M0aUlzLc8vvbfGZUH1FUK3iNwII4IwRWRdQ+TIQPunkVy4uhyvnibUal/dZXooorgOgKKKKACvf/ANmX/maf+3T/ANrV4BXv/wCzL/zNP/bp/wC1qAPoCiiigD4AooooAKKKKAFq1ZQ+ZLuP3V/nVUCtm2i8qFR3PJrow1P2kzOrPliS0UUV7JwBRRRQIKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAK9G+GPiC1drnwbrh36Rq4KJuP8Aqpj0IPbJA57MAe5rzmlDFWDKSpBBBBwQR0I96ipBTi4suMuV3NXxJoN14Z8QXekXYzJA+FfGBIp5Vh7EYPscjtWHdRedCR/EORXrnijb49+Gln4pjAbV9J/0bUAOrpx8x/Ehvxb0rynvUQftIOMt9ipe7K6MGirN7F5cxIHDc1Wrx6kHCTizujJSV0JRRRUDCvf/ANmX/maf+3T/ANrV4BXv/wCzL/zNP/bp/wC1qAPoCiiigD4AooooAKKKKALFpH5lwo7Dk1r1S09PkZ+54q7XrYOHLDm7nHXleVgooorrOcDgd6Mj1H511Xw3t4br4h6NBPFHLE8xDRyKGVhsY8g8GvqD/hGdB2/8gTTun/Pqn+Fc9bEqk0mjaFJzR8ag5HBoJAHJArpfiFBFbfEDXIYI0iiS5wqRqFVRtHAA4FX/AIUWsF78SNLguoI5oXEu6ORAynETEZBB7gGtFUThz28yHH3uU4vI9R+dGR6j86+y/wDhGdB/6Aunf+Asf+FH/CM6D/0BdN/8BU/wrl+vR/lNvq7PjTI9R+dAIPcfga+y/wDhGdB/6Aunf+Aqf4V5J8ddK0/T9H0hrKxtbZmuXDGGFUJGzOCQBkVVPGRnJRS3FKg0rnh9GR6j86sWIDahaqwBBmQEEZBBYcV9hf8ACNaCR/yBNO/8BU/wrWviFSaur3Jp03M+Ncj1H50ZHqPzr7L/AOEZ0H/oC6d/4Cp/hR/wjOg/9AXTv/AVP8Kw+vR/lL+rs+NAQe4/Oivob406Npdh4EE1np1pby/bIhvigVGx83GQAa8Q8KxpN4w0SKVFeN76BWVgCGBcAgg8EEdq6KVZVIuSVjKcOV2MjI9R+dGR6j86+y/+EZ0H/oC6d/4Cx/4Uf8IzoP8A0BdO/wDAVP8ACuf69H+U1+rs+NMg9DmivrvUfAPhTVIilzoFhyPvRQiNvwZcH9a8M+JXwvfwgo1PTJJJ9KdgrCQ5e3Y9ASOqnoD1BwD1ydKeLhN8uzJlRlFXPN6MjuR+dFfSPwj0TSr34dWE91pllPMzygySwKzHEjAZJBJ4rWtUVKPM9SIQ5nY+bgQe+fxor6H+M+jaXY+AjNaabZ28v2uIb4YFVsEnIyADXzxSo1lVV0rDqU+RnoPwj1qKz8USaLe/Np+sxG1lQngsQdp/HJX/AIEK5HxDo8vh/wAQ3+kyklrWZkBIxuXqp/EEH8aoQTy21xHcQsVlicOjDqGBBB/MCvSfi5DHqiaB4utlAj1WzVZQO0igHB/Akf8AAaT92qn0f5gvehbseU3sfmQE915H0rKrdZQVII68GsSRSjsp6g4rlx0LNSXU3w8tLDKKKK886Ar3/wDZl/5mn/t0/wDa1eAV7/8Asy/8zT/26f8AtagD6AooooA+AKKKKACiilHJAFAGxarst0HqM/nzU1IoCqAOgGKWvepR5YpeR503eTYUUUVZB13ww/5KVoX/AF3P/oDV9Y/w18nfDD/kpWhf9dz/AOgNX1j/AA15mO+JHZh/hZ8k/En/AJKPr3/X0f8A0Fa0Pg//AMlQ0n6Tf+imrP8AiT/yUfXv+vo/+grWh8H/APkqGk/Sb/0U1dUf93+Ri/4vzPqbtXgviT4z+JNI8T6pptta6a0NrdSRRl4nLbVYgEkOATx6Cveq+QPHP/I++IP+whN/6Ea4cJCM52l2OitJxV0dj/wvnxX/AM+mlf8Afl//AIuub8X/ABD1fxra2tvqcFnGttIZENujKSSMEHLHjFclRXoxw9OLulqcrqyasyxp/wDyErT/AK7R/wDoQr7XFfFGn/8AIStf+u8f/oQr7XFcmP8As/M3w/U8j+JnxN1vwd4mi03ToLGSF7VZiZ42ZtxZhjIYcYA7Vxv/AAvnxX/z6aV/35f/AOLpPjx/yPtt/wBg+P8A9DevL61w+HpypptE1KklKyO28U/FDXPF+j/2ZqFvYpB5qy5gjZWyucDJYjHJ7Vh+Ef8AkddB/wCwhB/6GtYtbPhD/kddB/7CEH/oa10KnGEWooycnJ6n2N2rxj4gfFfX/CvjC50mwt7B7eKONlM0bFiWXJ5DAdT6V7PXy/8AGf8A5Kbf/wDXGH/0CvKw0IzqWkddWTjG6PWPhn8S5fGst1Y39pFb31uglBhJ2SJnBODkggkdyDmu11/Sotb0C/0yZQyXMDx89iRwfqDg/hXgnwGP/Fd3f/YPf/0ZHX0cehoxMFTqWgFKTlG7PiHBVirDkcH6jrX1B8Gf+SZad/10m/8ARjV8y3oA1C5A6CV//QjX018Gf+SZad/10m/9GNXbi3ej9xhR+Mp/HL/knjf9fkP8zXzVX0t8cv8Aknjf9fkP8zXzTSwPwP1DEfEFen2hGu/AK9gb5ptEvhImeSqMQT+GHf8AKvMe9enfCQi+sPF2iNyLvTS6r6lQy5/8eFb1/gv21Ip727nmNZN8u25Y/wB7mtUZwPXHNZ+orhkPrWeLV6TfoVQdp2KFFFFeQdoV7/8Asy/8zT/26f8AtavAK9//AGZf+Zp/7dP/AGtQB9AUUUUAfAFFFFAC0+IZmQe4plSQf8fEf+8Kpbh0Nqiiu3+HfhLSPEw1m41q6uoLXTbYTk22NxHzEk5BzgKeAOc17rkoRu9jzUm3ocRRXpn9mfCH/oP63/36P/xuj+y/hD/0H9b/AO/R/wDjdZ+3j2f3Mr2b7mB8MP8AkpWh/wDXc/8AoDV9Y9vwrwvwXp/w1i8Y6a+jaxq02orKfIjmQhGbac5Owds9xXunavPxc+aSOqgrI+SviT/yUfXv+vo/+grWh8H/APkqGk/Sb/0U1Z/xJ/5KPr3/AF9H/wBBWtD4P/8AJUNJ+k3/AKKau2P+7/I53/F+Z9Tdq+XfGPgvxPeeNNbubbQNQlglvZXjkSAlWUsSCD3BFfUVHFeZRqulLmR1zhzKx8hf8IF4u/6FvU//AAHNYEiPFI0cilXRirKRggg4IPuCK+2z0r4u1j/kOaj/ANfUv/oZr0cPiHVbTVjlqUlBXRFp/wDyErX/AK7x/wDoQr7XFfFGn/8AIStf+u8f/oQr7XFY4/7PzNMP1Pm/48MB49tskD/iXx9T/tyV5fuX+8Pzr7YmsbS4cPPbQyuBjc8YY4/Go/7J0/8A58LX/vyv+FTSxahBRsOdHmdz4sBBHFbPhD/kddB/7CEH/oa1a8fokXj/AF2NFVVW8cBVAAA46AVV8If8jpoP/YQg/wDQ1rvUuanzdzmatKx9jV8v/Gf/AJKZf/8AXGH/ANAr6grgPE/wl0TxVrsur3t3qEc8qqrLC6BcKABwVJ6D1rycPUjCpeWx21YuUbI8y+AqMfHF44B2rp7gnsMyJj+R/KvoskAHPSua8JeBtG8FwTJpccpkmx5s0z7nbHQZ4AAyeAB1pfHfiGHw14P1C/dtspjMUAzgtKwIUD8eT7A08RUVWpeIqceSOp8l3bB72dlOQ0jEH2LE19N/Bn/kmWnf9dJv/RjV8vDsM596+ofgz/yTLTv+uk3/AKMau3F6UfuMKPxlP45f8k8b/r8h/ma+aq+rviXo1jrvhQ2eoavDpUBuI2+0TAFcgnC8kdfr2rx7/hW3hb/oo2mf98J/8XWWDqRjB37lVotvQ8z4r0T4JzbPiIkX8M9pLGR64AP9Ksf8K28K/wDRRtL/AO+F/wDi63/Bvhrwr4S8TW+sf8J7pdyIVdTFlFzuUjrvOMZz0roq1YSg0t2jOEGpI8bvofs2o3UAHEczoB9GI/pWVqI/dofQkVt6zLFPruozQsHikupWRh0KlyQR7EEVjaj/AKlf96nV/gu/YUPjRl0UUV4x3hXv/wCzL/zNP/bp/wC1q8Ar3/8AZl/5mn/t0/8Aa1AH0BRRRQB8AUUUUAFSwHE6f7wqOlU4YH3prR3A3a9N+D48+PxZZAZM+ktgeuNw/wDZhXmQOeR3r0b4J3Cx+P8A7M5+W7s5YiD3Iw2PyBr2ayvSZ59P4zzhfuj6Clqxf2zWeo3VqwIaGZ4yD2KsR/Sq9bRd1cl7nXfDD/kpWhf9dz/6A1fWP8NfJ3ww/wCSlaF/13P/AKA1fWP8NebjviR1Yf4WfJPxJ/5KPr3/AF9H/wBBWtD4P/8AJUNJ+k3/AKKas/4k/wDJR9e/6+j/AOgrWh8H/wDkqGk/Sb/0U1dUf93+Ri/4vzPqavlbxl4p8Q23jbXILfXdTihjvpVSNLp1VQGIAABwAPQV9U18geOf+R98Qf8AYQm/9CNcWDipVNV0N67ajoQ/8Jh4nGP+Ki1bI/6fJP8AGsd3aR2d2LOxJZickknJJPck02ivUjCMdkcjk3uWNP8A+Qla/wDXeP8A9CFfa4r4o0//AJCVr/13j/8AQhX2uK4Mf9n5nTh+p458UviNr/hPxTDp+lvaiBrRZSJYdx3FmB5yOwFcT/wu7xl/z0sP/AX/AOvVr48f8j7bf9g+P/0N68vrWhRpypptakVKklKyLmq6lcazqt1qV3sNxcyGSQouBuPXA7CrvhD/AJHXQf8AsIQf+jFrGrZ8If8AI66D/wBhCD/0Na6bJRsuxjdt3Z9jVw3iT4q+H/C+tS6TqCXpuYlVmMMIZcMMjkkdq7mvl/4z/wDJTb//AK4w/wDoFePQpKpPlZ3VJ8sbnoeofH7Q4oj/AGfpd/cy4483bEufc5J/SvIPF3jXV/Gd+s+oyKsMWfJtoshI89SAeST3J5+g4rnKK9OnhadN3W5yyqykrBX1D8Gf+SZad/10m/8ARjV8vV9Q/Bn/AJJlp3/XSb/0Y1Rjf4ZVD4yn8cv+SeN/1+Q/zNfNVfS3xy/5J43/AF+Q/wAzXzTU4H4H6hiNwooortMAqnqJ/dKPf+lXKoaifuL9TWOJdqTNKWs0Z9FFFeId4V7/APsy/wDM0/8Abp/7WrwCvf8A9mX/AJmn/t0/9rUAfQFFFFAHwBRRRQAUUUUAbcDboEPtz9a6PwPqQ0jxxot6zbUjulVz6Kx2n9GNcrp75gK/3T+n+c1bBIwQcEcg+hr26TU6SucE1yzZ1/xQ0w6X8RdXjC4SaUXKY6HeAx/XP5VyFeofFADXvDPhfxfGM/abYWtwfSRckfqHH4CvL6dCV4K/TQVRanXfDD/kpWh/9dz/AOgNX1h/DXyd8MP+SlaF/wBdz/6A1fWBdcfeH51w4740dGH2Z8l/En/ko+vf9fR/9BWtD4P/APJUNJ+k3/opqz/iT/yUfXv+vo/+grWh8HyB8T9JyQBibr/1yauqP+7/AC/Qyf8AF+Z9Tdq+dPFPwp8Yan4s1e/tNOje2uLuSWJzcxglS2QcE5HHY19Fb1/vD86Tcv8AeH515dKrKk7xOucFNWZ8v/8ACm/HH/QLh/8AAqP/ABrE8R+CNf8ACkEE2sWiQRzuUjKzK+SBkjAJxxX13vX+8Pzrx39oEg6LouOf9Kfp/uV2UsXOc1FownRjFXPDNP8A+Qla/wDXeP8A9CFfa4r4p0//AJCVr/12j/8AQhX2oHX+8Pzox/2fmGH6nzl8eP8Akfbb/sHx/wDob15fXqHx3IPj22IIP/Evj6H/AG3ry+urDfwkY1fjYVs+EP8AkddB/wCwhB/6GtY1bPhHjxpoR/6iEH/oxa1l8JC3PsbtXy/8Z/8Akpl//wBcYf8A0AV9Pbl/vD86+YPjMQfiZfkcjyYen+4K8vB/xDsr/AcDRRRXrHCFfUPwZ/5Jlp3/AF0m/wDRjV8vV9QfBpgPhlp2SB+8m7/9NGrkxv8ADOih8ZV+OX/JPG/6/If5mvmmvpT44sD8PGwQf9Mh6H3NfNdTgfgfqGI+IKKKK7TnCsy/bNxj+6MVp9qxZm8yZm9TXHjZWp27nRh17xFRRRXlHYFe/wD7Mv8AzNP/AG6f+1q8Ar3/APZl/wCZp/7dP/a1AH0BRRRQB8AUUUUAFFFFAFuxk2T7T0bj8a1KwlJVgRW1E4kjVh35+hr0sFU0cDlxEdVI9V8A48V/D7X/AAa5DXcI+3WIP97IJA/4EAP+BmvLiCDgggg4II5B9K2vCXiCTwv4osdXjyUhfEqA/ejPDD8iSPcCuh+Kvh2PSfEw1Sxw+l6uv2q3kT7u44LAfiQw9m9q6F7lRro9fmZP3onBgkHIOD7Uu5v7zfmaSitmjO4EknJPPvQCQeD+RoopgLub+835mjc395vzNJRSsguLub+835mgknqSfqc0lFFkFwpdzf3m/M0lFFguBJJyTz7miiimAUd80UUCF3N/eb8zSEknk/maKKVkO4UUUUxBSgkcbiB7GkooGKSSOSSPc0lFFFgCiiigRDdSeXAxzzjFY+au38m6QRg8DmqVeVjKnNUsuh3UI2jfuJRRRXGbBXv/AOzL/wAzT/26f+1q8Ar3/wDZl/5mn/t0/wDa1AH0BRRRQB8AUUUUAFFFFABV+wmwTET16fWqFOVirBhwRzWlKbhJSJlFSVmbteq+C5ofHfge68EXsirqNmDcaVK/XjJ2ZPoSQf8AZb2ryaCYTxhh16Eehq/pmpXWkanbahYymK5t3EkbDsR2I7gjII7gkV680qsE4vXdHEvclZkNxbzWl1LbXMTRTxOY5I3GCrA4IPuCKir1Xxrpdr448OJ470GILcxqE1a0TlkYAZfHfAxk91wexryqqpz512a3Qpxs/IKKKK0MwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigApksgijZj26D1NSVl30/mPsH3QfzrKtUVODZpThzysVWYuxY8k02iivEbu7s9AKKKKQBXv8A+zL/AMzT/wBun/tavAK9/wD2Zf8Amaf+3T/2tQB9AUUUUAfAFFFFABRRRQAUUUUAWLafyZMn7p6itZSGAIIIIyCO9YVXLS68vEbn5ex9K7cLiOR8ktjCtT5tVudx4J8Y3fg3WxdxAy2coEd1bZ4lT2zwGGSQfqDwTW7488F2kVnH4s8LEXHh+7+Z1Qf8erE8gjqFzxz908HjFeeZzXWeCPHN14QvJI3jF3pN18t3Zvgq4IwWAPAbHHPBHB7EdtSDT9pDft3OeMrrlkcnRXo3i3wDbT6d/wAJR4Mf7bokoLyW6ZMlqepBHUgdweR3yOa85rSnUjNXX/DEyi4sKKKKsgKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiop5xCuf4j0FKUlFXeiQ0m3ZEV3ceUm1T87D8qyz1pzuzsWY5JNNrx8RWdWXkd9OHIhKKKK5zQKKKKACvf/ANmX/maf+3T/ANrV4BXv/wCzL/zNP/bp/wC1qAPoCiiigD4AooooAKKKKACiiigAooooAvWt3sxHIcr0B9K0Qc8jvWBVq3u2iwpyU9PSu7D4rl92Zz1aN9Vudp4V8X6t4P1IXemzfIxAmt3JMcoHYjsfQjkfTiu7uPDvhr4mwSah4Wkj0vXsF59LmICSHqSuOBk9xx6gHmvI45FkXcpyP5VNBPLbTxz28rxTRsGSRGKspHQgjkGu2UFJ80Hr37mCk1pIs6ppOoaJfPZalaS2tynWORcZHqD0I9wSKpV6ZpvxPtNXsE0nx3paaraDhLxFAni7Z4xk+4IPrmnXvwsttat21HwLrMGqW2Mm1mcLMnsSQOfZgD9aSqtaVFb8gcL6x1PMaKu6npOo6Ncm31OyntJgcbZkK5+hPBHuCapVsmmrozaa3CiiimIKKKKACiiigAooooAKKKKACiiqtxeLHlU+ZvX0qZzUFduxUYuTsiS4uFgXJ5Y9BWVJI0j7mOSaR3Z23Mck02vKxGIdV2Wx206Sh6iUUUVymoUUUUAFFFFABXv/AOzL/wAzT/26f+1q8Ar3/wDZl/5mn/t0/wDa1AH0BRRRQB8AUUUUAFFFFABRRRQAUUUUAFFFFAEkcjxNlWINaEN8j4D4VvXsf8KzKK2pV509tiJ04y3N4EEZByD3FT2d7dafdLc2VxNbzr92SFyrD8Qc1z8dxJCfkb8KuR6gv/LRcfSvQhiqc1aWhzSoyjqj1LTfjBq4thZeILGz12zwAVuYwH+uQCD+Iz71bMvwo8RDMkeoeHbp+uzLxKfw3DH4D8K8sSeOT7jA+2efyp+atUYvWDt6Ec72krnpzfCWz1EbvDvjLSb8n7scjBGP/fJP8qo3PwY8awZ8uxtrgf8ATK5Xn8GxXn/fPf171et9a1W0x9m1O9hA6CO4dQPyNPlqrqmF4dUbsvwz8ZxHB8PXZ/3CrD9DXP6lpl9pF61nqNpLa3KAFo5VwwBGQfoR3rVi8c+LIQAniPU8Dsblj/Mmsm/1K81W8a81C7lurlwA0szFmIAwBk9gO1VF1L+9awny20KtFFFamYUUhIHJIA9ScVXkvYk/i3H0X/GplOMVeTsUot7FqopZ44h8x59B1rPlvpGyEAUe3X86rEknJzmuSpjYrSOpvCg3rIszXryZVflX0BqrSUorz6lSVR3kzpjFRVkJRRRWZQUUUUAFFFFABRRRQAV7/wDsy/8AM0/9un/tavAK9/8A2Zf+Zp/7dP8A2tQB9AUUUUAfAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAC1KlzKnRz+JqKkqoycdmJpPcuDUJh12n6inDUW7oPwOKo0VssTVXUh0odjQ/tL/pl/49/9aj+0v+mf61QpKf1ut3F7GHYvHUZD0RR9aia9mbjdge3FV6Kl4iq95FKlBdBzOznLMSfc02ikrJyb3LtYKKKKkAooooAKKKKACiiigAooooAKKKKACvf/ANmX/maf+3T/ANrV4BXv/wCzL/zNP/bp/wC1qAPoCiiigD4AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAr3/9mX/maf8At0/9rV4BXv8A+zL/AMzT/wBun/tagD6AooooA8//AOFJfDz/AKF7/wAnbj/45R/wpL4ef9C9/wCTtx/8cr0CigDz/wD4Ul8PP+he/wDJ24/+OUf8KS+Hn/Qvf+Ttx/8AHK9AooA8/wD+FJfDz/oXv/J24/8AjlH/AApL4ef9C9/5O3H/AMcr0CigDz//AIUl8PP+he/8nbj/AOOUf8KS+Hn/AEL3/k7cf/HK9AooA8//AOFJfDz/AKF7/wAnbj/45R/wpL4ef9C9/wCTtx/8cr0CigDz/wD4Ul8PP+he/wDJ24/+OUf8KS+Hn/Qvf+Ttx/8AHK9AooA8/wD+FJfDz/oXv/J24/8AjlH/AApL4ef9C9/5O3H/AMcr0CigDz//AIUl8PP+he/8nbj/AOOUf8KS+Hn/AEL3/k7cf/HK9AooA8//AOFJfDz/AKF7/wAnbj/45R/wpL4ef9C9/wCTtx/8cr0CigDz/wD4Ul8PP+he/wDJ24/+OUf8KS+Hn/Qvf+Ttx/8AHK9AooA8/wD+FJfDz/oXv/J24/8AjlH/AApL4ef9C9/5O3H/AMcr0CigDz//AIUl8PP+he/8nbj/AOOUf8KS+Hn/AEL3/k7cf/HK9AooA8//AOFJfDz/AKF7/wAnbj/45R/wpL4ef9C9/wCTtx/8cr0CigDz/wD4Ul8PP+he/wDJ24/+OUf8KS+Hn/Qvf+Ttx/8AHK9AooA8/wD+FJfDz/oXv/J24/8AjlH/AApL4ef9C9/5O3H/AMcr0CigDz//AIUl8PP+he/8nbj/AOOUf8KS+Hn/AEL3/k7cf/HK9AooA8//AOFJfDz/AKF7/wAnbj/45R/wpL4ef9C9/wCTtx/8cr0CigDz/wD4Ul8PP+he/wDJ24/+OUf8KS+Hn/Qvf+Ttx/8AHK9AooA8/wD+FJfDz/oXv/J24/8AjldB4Y8E+HfB32r+wNP+x/atnnfvpJN23O377HGNzdPWugooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//Z" alt="Logo IEFPI">
+        <div>
+          <div class="footer-brand-text">Instituto en Educación y<br>Formación Profesional Integral</div>
+          <div class="footer-brand-sub">
+            Esta guía interactiva es una creación del IEFPI con fines pedagógicos. Indicadores
+            fundamentales para la toma de decisiones estadísticas con IA — Sesión 3 de 3 · cierre integrador.
+          </div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Navegación</h5>
+        <a href="#tema-1">Tema 1 · Principios</a>
+        <a href="#tema-2">Tema 2 · Audiencias</a>
+        <a href="#tema-3">Tema 3 · Ética</a>
+        <a href="#tema-4">Tema 4 · IA supervisada</a>
+        <a href="#tema-5">Tema 5 · Proyecto</a>
+        <a href="#glosario">Glosario</a>
+      </div>
+      <div class="footer-col">
+        <h5>IEFPI</h5>
+        <a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">www.iefpi.com.mx</a>
+        <a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">Sitio oficial</a>
+        <a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">Programas académicos</a>
+        <a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">Contacto</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Instituto en Educación y Formación Profesional Integral · Todos los derechos reservados</div>
+      <div>Visítanos en <a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">www.iefpi.com.mx</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script>
+/* ============ MOBILE NAVIGATION ============ */
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+/* ============ PYRAMID PULSE ============ */
+function pyramidPulse(el) {
+  el.style.transition = 'all 0.15s';
+  el.style.background = 'var(--gold)';
+  el.style.borderColor = 'var(--gold)';
+  el.style.color = 'var(--navy-deep)';
+  setTimeout(() => {
+    el.style.background = '';
+    el.style.borderColor = '';
+    el.style.color = '';
+  }, 350);
+}
+
+/* ============ AUDIENCE SWITCHER ============ */
+function switchAudience(caseKey, audKey, btn) {
+  // deactivate all tabs in this audience block
+  const allTabs = btn.parentElement.querySelectorAll('.audience-tab');
+  allTabs.forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  // hide all narratives for this case
+  document.querySelectorAll('#' + caseKey + '-tecnica, #' + caseKey + '-directiva, #' + caseKey + '-operativa')
+    .forEach(n => n.classList.remove('active'));
+  // show selected
+  const target = document.getElementById(caseKey + '-' + audKey);
+  if (target) target.classList.add('active');
+}
+
+/* ============ ETHICAL ERROR TOGGLE ============ */
+function toggleEthError(btn) {
+  btn.parentElement.classList.toggle('open');
+}
+
+/* ============ CHECKLIST TOGGLE ============ */
+function toggleCheck(li) {
+  li.classList.toggle('checked');
+}
+
+/* ============ PIPELINE STEP TOGGLE ============ */
+function togglePipelineStep(content) {
+  content.parentElement.classList.toggle('completed');
+}
+
+/* ============ APA COPY BUTTON ============ */
+function copyApa(id, btn) {
+  const text = document.getElementById(id).innerText;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '✓ Copiado';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = '📋 Copiar plantilla';
+        btn.classList.remove('copied');
+      }, 2000);
+    }).catch(() => fallbackCopy(text, btn));
+  } else {
+    fallbackCopy(text, btn);
+  }
+}
+function fallbackCopy(text, btn) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    btn.textContent = '✓ Copiado';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '📋 Copiar plantilla';
+      btn.classList.remove('copied');
+    }, 2000);
+  } catch (e) {
+    btn.textContent = '⚠ Copia manual';
+  }
+  document.body.removeChild(ta);
+}
+
+/* ============ RUBRIC INTERACTIVE ============ */
+const rubricSelections = {};
+function rubricSelect(cell) {
+  const row = cell.closest('tr');
+  const criterionId = row.dataset.criterion;
+  // clear other cells in this row
+  row.querySelectorAll('.rubric-cell').forEach(c => c.classList.remove('selected'));
+  cell.classList.add('selected');
+  rubricSelections[criterionId] = parseFloat(cell.dataset.score);
+  updateRubricTotal();
+}
+function updateRubricTotal() {
+  const numCriteria = 5;
+  const keys = Object.keys(rubricSelections);
+  if (keys.length === 0) {
+    document.getElementById('rubricTotal').textContent = '— / 10';
+    document.getElementById('rubricClassification').textContent = 'Selecciona una celda en cada fila';
+    return;
+  }
+  const sum = keys.reduce((acc, k) => acc + rubricSelections[k], 0);
+  const avg = sum / numCriteria;
+  document.getElementById('rubricTotal').textContent = avg.toFixed(2) + ' / 10';
+  let classText;
+  if (keys.length < numCriteria) {
+    classText = 'Parcial · faltan ' + (numCriteria - keys.length) + ' criterios por evaluar';
+  } else if (avg >= 9.5) classText = 'Destacado · listo para publicar o presentar a stakeholders';
+  else if (avg >= 8.0) classText = 'Logrado · cumple estándares del curso';
+  else if (avg >= 6.0) classText = 'En desarrollo · requiere refinamiento en 1-2 áreas';
+  else classText = 'Insuficiente · revisa los principios de las tres sesiones';
+  document.getElementById('rubricClassification').textContent = classText;
+}
+function resetRubric() {
+  Object.keys(rubricSelections).forEach(k => delete rubricSelections[k]);
+  document.querySelectorAll('.rubric-cell').forEach(c => c.classList.remove('selected'));
+  updateRubricTotal();
+}
+
+/* ============ GLOSSARY ============ */
+const glossaryData = [
+  { term: 'Storytelling estadístico', def: 'Proceso de transformar un resultado técnico en una narrativa clara, honesta y accionable para una audiencia específica, sin sacrificar precisión ni rigor metodológico.' },
+  { term: 'Idea central', def: 'El mensaje más importante de una narrativa estadística, expresado en una sola oración en unidades reales y comprensibles para la audiencia objetivo.' },
+  { term: 'Modelo SCR', def: 'Estructura narrativa Situación-Complicación-Resolución: contexto del análisis, hallazgo o problema que revelan los datos, y acción o decisión recomendada.' },
+  { term: 'Pirámide de información', def: 'Jerarquía de cuatro niveles para comunicar estadísticas: hallazgo principal, magnitud con IC, robustez estadística, y limitaciones y próximos pasos.' },
+  { term: 'Audiencia técnica', def: 'Estadísticos, investigadores y metodólogos cuya pregunta real es «¿qué tan sólido es el análisis?» Toleran y esperan vocabulario técnico completo.' },
+  { term: 'Audiencia directiva', def: 'Directores y consejos de administración cuya pregunta real es «¿qué decidimos con esto?» Requieren impacto en unidades de negocio y recomendación clara.' },
+  { term: 'Audiencia operativa', def: 'Equipos de ejecución cuya pregunta real es «¿qué cambio concreto necesita mi equipo?» Necesitan instrucciones específicas con métricas y plazos.' },
+  { term: 'Cherry-picking', def: 'Error ético de seleccionar y reportar solo los resultados favorables a una hipótesis, omitiendo los no significativos o contradictorios.' },
+  { term: 'HARKing', def: 'Hypothesizing After Results are Known: formular la hipótesis después de ver los datos y presentarla como si hubiera sido definida a priori. Forma de cherry-picking.' },
+  { term: 'Vocabulario causal prohibido', def: 'En diseños observacionales: produce, genera, causa, impacta, determina. Deben reemplazarse por: se asocia con, covaria con, predice estadísticamente, está relacionado con.' },
+  { term: 'IA como redactor supervisado', def: 'Flujo de trabajo en el que la IA genera un borrador que el analista evalúa con rúbrica y corrige antes de distribuir, manteniendo la responsabilidad editorial.' },
+  { term: 'Generalización excesiva', def: 'Error de extender las conclusiones más allá de la muestra, el contexto o el período estudiado sin justificación metodológica.' }
+];
+
+const glossaryEl = document.getElementById('glossary');
+glossaryData.forEach(item => {
+  const div = document.createElement('div');
+  div.className = 'gloss-item';
+  div.innerHTML = '<button class="gloss-header" onclick="toggleGloss(this)">' +
+                  '<span class="gloss-term">' + item.term + '</span>' +
+                  '<span class="gloss-arrow">›</span>' +
+                  '</button>' +
+                  '<div class="gloss-body"><div class="gloss-body-inner">' + item.def + '</div></div>';
+  glossaryEl.appendChild(div);
+});
+
+function toggleGloss(btn) {
+  btn.parentElement.classList.toggle('open');
+}
+</script>
+</body>
+</html>
